@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم | DarekPro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Cairo', 'system-ui', 'sans-serif'] },
+      colors: { ink: '#0b1220', panel: '#111c2e', line: '#1f2f47', brand: '#10b981' }
+    }
+  }
+}
+</script>
+<style>
+  body { background: #0b1220; }
+  .card { background: #111c2e; border: 1px solid #1f2f47; border-radius: 1rem; }
+  .field { background: #0b1220; border: 1px solid #24364f; color: #e2e8f0; border-radius: .6rem; padding: .55rem .75rem; width: 100%; font-size: .875rem; }
+  .field:focus { outline: none; border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.15); }
+  .btn { border-radius: .6rem; padding: .5rem .9rem; font-size: .8125rem; font-weight: 700; transition: .15s; display: inline-flex; align-items: center; gap: .4rem; }
+  .btn-primary { background: #10b981; color: #04231a; }
+  .btn-primary:hover { background: #34d399; }
+  .btn-ghost { background: #16243a; color: #cbd5e1; border: 1px solid #24364f; }
+  .btn-ghost:hover { background: #1d2f4a; }
+  .btn-danger { background: rgba(239,68,68,.12); color: #fca5a5; border: 1px solid rgba(239,68,68,.35); }
+  .btn-danger:hover { background: rgba(239,68,68,.2); }
+  .nav-item { display: flex; align-items: center; gap: .6rem; padding: .65rem .8rem; border-radius: .7rem; color: #94a3b8; font-weight: 600; font-size: .9rem; cursor: pointer; width: 100%; text-align: right; }
+  .nav-item:hover { background: #16243a; color: #e2e8f0; }
+  .nav-item.active { background: rgba(16,185,129,.14); color: #6ee7b7; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; }
+  th { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: #7c8ea6; font-weight: 700; padding: .6rem .75rem; text-align: right; white-space: nowrap; }
+  td { padding: .7rem .75rem; font-size: .85rem; border-top: 1px solid #1b2942; vertical-align: middle; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+  .pill { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 700; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(3,7,15,.75); backdrop-filter: blur(4px); z-index: 60; display: flex; align-items: flex-start; justify-content: center; padding: 1.5rem 1rem; overflow-y: auto; }
+  .toast { position: fixed; bottom: 1.25rem; left: 1.25rem; z-index: 90; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-thumb { background: #24364f; border-radius: 999px; }
+</style>
+</head>
+<body class="text-slate-100 font-sans min-h-screen">
+
+<!-- ============ LOGIN ============ -->
+<div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-7">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand/15 mb-3">
+        <span class="text-2xl font-extrabold text-brand">D</span>
+      </div>
+      <h1 class="text-2xl font-extrabold">لوحة تحكم <span class="text-brand">DarekPro</span></h1>
+      <p class="text-slate-400 text-sm mt-1">دخول المسؤولين، الوكلاء والزبناء</p>
+    </div>
+    <form id="loginForm" class="card p-6 space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-slate-400 mb-1.5">رقم الهاتف</label>
+        <input id="loginPhone" type="tel" inputmode="tel" class="field" placeholder="06 12 34 56 78" autocomplete="username" required>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-400 mb-1.5">كلمة السر</label>
+        <input id="loginPassword" type="password" class="field" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+      <p id="loginError" class="text-sm text-red-400 hidden"></p>
+      <button type="submit" id="loginBtn" class="btn btn-primary w-full justify-center py-2.5">دخول</button>
+      <p class="text-center text-xs text-slate-500">نسيتي كلمة السر؟ تواصل مع مسؤول الشركة باش يعاود يعطيك وحدة جديدة.</p>
+    </form>
+    <p class="text-center text-xs text-slate-600 mt-4"><a href="./index.html" class="hover:text-brand">← رجوع للموقع</a></p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="appView" class="hidden min-h-screen">
+  <div class="flex">
+    <!-- sidebar -->
+    <aside class="w-64 shrink-0 border-l border-line bg-panel/60 min-h-screen p-4 hidden md:flex flex-col gap-1 sticky top-0 h-screen">
+      <div class="flex items-center gap-2 px-2 py-3 mb-2">
+        <div class="w-9 h-9 rounded-xl bg-brand/15 flex items-center justify-center"><span class="text-brand font-extrabold">D</span></div>
+        <div>
+          <div class="font-extrabold text-sm leading-tight">DarekPro</div>
+          <div class="text-[11px] text-slate-500">لوحة التحكم</div>
+        </div>
+      </div>
+      <nav id="navDesktop" class="space-y-1"></nav>
+      <div class="mt-auto pt-4 border-t border-line">
+        <div id="userChip" class="px-2 py-2"></div>
+        <button id="logoutBtn" class="nav-item text-red-400 hover:text-red-300">
+          <span class="text-base">⏻</span> خروج
+        </button>
+      </div>
+    </aside>
+
+    <!-- main -->
+    <main class="flex-1 min-w-0">
+      <header class="sticky top-0 z-30 bg-ink/85 backdrop-blur border-b border-line">
+        <div class="flex items-center gap-3 px-4 md:px-6 py-3">
+          <div class="md:hidden">
+            <select id="navMobile" class="field text-sm"></select>
+          </div>
+          <h2 id="pageTitle" class="text-lg font-extrabold hidden md:block">نظرة عامة</h2>
+          <div class="flex-1"></div>
+          <button id="refreshBtn" class="btn btn-ghost" title="تحديث">↻ تحديث</button>
+          <a href="./index.html" target="_blank" class="btn btn-ghost hidden sm:inline-flex">الموقع ↗</a>
+        </div>
+      </header>
+      <div id="content" class="p-4 md:p-6 max-w-7xl mx-auto"></div>
+    </main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast"></div>
+
+<script>
+const API = "https://base44.app/api/apps/6ae231e376f8435c23a48922/functions";
+const TOKEN_KEY = "darekpro_token";
+let TOKEN = localStorage.getItem(TOKEN_KEY) || "";
+let ACCOUNT = null;
+let TAB = "overview";
+let TEAM = [];
+
+const LEAD_STATUS = { new: ["جديد", "bg-sky-500/15 text-sky-300"], contacted: ["تم التواصل", "bg-amber-500/15 text-amber-300"], won: ["رابح", "bg-emerald-500/15 text-emerald-300"], lost: ["خاسر", "bg-slate-500/20 text-slate-400"] };
+const OFFER_STATUS = { new: ["جديد", "bg-sky-500/15 text-sky-300"], reviewing: ["قيد المراجعة", "bg-amber-500/15 text-amber-300"], published: ["منشور فالموقع", "bg-emerald-500/15 text-emerald-300"], rejected: ["مرفوض", "bg-red-500/15 text-red-300"] };
+const KIND_LABEL = { sell: "بيع عقار", express: "بيع سريع 10 أيام", advisor: "انضمام كمستشار", finance: "تمويل بنكي", visit: "طلب زيارة", contact: "تواصل", estimation: "تقدير" };
+const ROLE_LABEL = { owner: "مسؤول الشركة", agent: "وكيل", client: "زبون" };
+
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (v) => Number(v || 0).toLocaleString("fr-FR") + " د.م";
+const when = (v) => { if (!v) return ""; const d = new Date(v); if (isNaN(d)) return esc(v); return d.toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }); };
+const waNumber = (p) => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); if (d.startsWith("212")) return d; if (d.startsWith("0")) return "212" + d.slice(1); return d; };
+const waLink = (p, text) => "https://wa.me/" + waNumber(p) + (text ? "?text=" + encodeURIComponent(text) : "");
+
+function toast(msg, ok = true) {
+  const el = document.createElement("div");
+  el.className = "card px-4 py-3 mb-2 shadow-xl text-sm " + (ok ? "border-emerald-500/40 text-emerald-200" : "border-red-500/40 text-red-200");
+  el.textContent = msg;
+  document.getElementById("toastRoot").appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+async function callFn(fn, body) {
+  const res = await fetch(`${API}/${fn}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  return res.json();
+}
+
+async function api(action, payload = {}) {
+  const res = await callFn("darekProAdmin", { token: TOKEN, action, payload });
+  if (!res.ok) {
+    if (res.error === "unauthorized") { logout(true); throw new Error("انتهت الجلسة، عاود الدخول"); }
+    throw new Error(res.error || "error");
+  }
+  return res;
+}
+
+/* ---------- auth ---------- */
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = document.getElementById("loginError");
+  const btn = document.getElementById("loginBtn");
+  err.classList.add("hidden");
+  btn.disabled = true; btn.textContent = "كنتحقق...";
+  try {
+    const res = await callFn("darekProAuth", {
+      action: "login",
+      phone: document.getElementById("loginPhone").value,
+      password: document.getElementById("loginPassword").value,
+    });
+    if (!res.ok) {
+      const map = { not_found: "ما لقيناش هاد الرقم", wrong_password: "كلمة السر ماشي صحيحة", disabled: "هاد الحساب موقوف", invalid_phone: "الرقم ماشي صحيح" };
+      throw new Error(map[res.error] || "ما قدرناش ندخلو");
+    }
+    TOKEN = res.token;
+    ACCOUNT = res.account;
+    localStorage.setItem(TOKEN_KEY, TOKEN);
+    await boot();
+  } catch (ex) {
+    err.textContent = ex.message; err.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = "دخول";
+  }
+});
+
+function logout(silent) {
+  if (!silent && TOKEN) callFn("darekProAuth", { action: "logout", token: TOKEN }).catch(() => {});
+  TOKEN = ""; ACCOUNT = null;
+  localStorage.removeItem(TOKEN_KEY);
+  document.getElementById("appView").classList.add("hidden");
+  document.getElementById("loginView").classList.remove("hidden");
+}
+document.getElementById("logoutBtn").addEventListener("click", () => logout(false));
+
+/* ---------- shell ---------- */
+const TABS = [
+  { id: "overview", label: "نظرة عامة", icon: "▦", roles: ["owner", "agent", "client"] },
+  { id: "leads", label: "الطلبات", icon: "✉", roles: ["owner", "agent", "client"] },
+  { id: "offers", label: "العروض", icon: "⌂", roles: ["owner", "agent", "client"] },
+  { id: "listings", label: "العقارات", icon: "▤", roles: ["owner", "agent", "client"] },
+  { id: "team", label: "الفريق والحسابات", icon: "☰", roles: ["owner", "agent"] },
+  { id: "settings", label: "الإعدادات", icon: "⚙", roles: ["owner", "agent", "client"] },
+];
+
+function buildNav() {
+  const role = ACCOUNT.role;
+  const tabs = TABS.filter((t) => t.roles.includes(role));
+  document.getElementById("navDesktop").innerHTML = tabs.map((t) =>
+    `<button class="nav-item ${TAB === t.id ? "active" : ""}" data-tab="${t.id}"><span class="text-base">${t.icon}</span>${t.label}</button>`
+  ).join("");
+  document.getElementById("navMobile").innerHTML = tabs.map((t) =>
+    `<option value="${t.id}" ${TAB === t.id ? "selected" : ""}>${t.label}</option>`
+  ).join("");
+  document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { TAB = b.dataset.tab; buildNav(); render(); }));
+  document.getElementById("navMobile").onchange = (e) => { TAB = e.target.value; buildNav(); render(); };
+  document.getElementById("userChip").innerHTML = `
+    <div class="text-sm font-bold truncate">${esc(ACCOUNT.name)}</div>
+    <div class="text-[11px] text-brand">${ROLE_LABEL[ACCOUNT.role] || ""}</div>`;
+  document.getElementById("pageTitle").textContent = (tabs.find((t) => t.id === TAB) || tabs[0]).label;
+}
+
+async function boot() {
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+  buildNav();
+  await render();
+}
+
+document.getElementById("refreshBtn").addEventListener("click", () => render());
+
+async function loadTeam() {
+  if (!["owner", "agent"].includes(ACCOUNT.role)) { TEAM = []; return; }
+  try { const r = await api("team"); TEAM = r.team || []; } catch { TEAM = []; }
+}
+
+/* ---------- render ---------- */
+async function render() {
+  const box = document.getElementById("content");
+  box.innerHTML = `<div class="text-slate-400 text-sm py-10 text-center">كنحمّل...</div>`;
+  try {
+    if (TAB === "overview") return await renderOverview(box);
+    if (TAB === "leads") return await renderLeads(box);
+    if (TAB === "offers") return await renderOffers(box);
+    if (TAB === "listings") return await renderListings(box);
+    if (TAB === "team") return await renderTeam(box);
+    if (TAB === "settings") return renderSettings(box);
+  } catch (ex) {
+    box.innerHTML = `<div class="card p-6 text-red-300 text-sm">${esc(ex.message)}</div>`;
+  }
+}
+
+async function renderOverview(box) {
+  const r = await api("overview");
+  const s = r.stats;
+  const cards = [
+    ["طلبات جديدة", s.leads_new, "من " + s.leads_total + " طلب", "text-sky-300"],
+    ["عروض جديدة", s.offers_new, "من " + s.offers_total + " عرض", "text-amber-300"],
+    ["عقارات منشورة", s.listings_published, "من " + s.listings_total + " عقار", "text-emerald-300"],
+    ["عروض منشورة", s.offers_published, "تأتشرات فالموقع", "text-emerald-300"],
+  ];
+  box.innerHTML = `
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+      ${cards.map(([t, v, sub, cls]) => `
+        <div class="card p-4">
+          <div class="text-xs text-slate-400 font-bold">${t}</div>
+          <div class="text-3xl font-extrabold ${cls} mt-1">${v}</div>
+          <div class="text-[11px] text-slate-500 mt-1">${sub}</div>
+        </div>`).join("")}
+    </div>
+    <div class="grid lg:grid-cols-2 gap-4">
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-extrabold text-sm">آخر الطلبات</h3>
+          <button class="text-xs text-brand font-bold" data-go="leads">شوف كلشي ←</button>
+        </div>
+        <div class="space-y-2">
+          ${(r.recent_leads || []).length ? r.recent_leads.map((l) => `
+            <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5">
+              <div class="w-9 h-9 rounded-full bg-sky-500/15 flex items-center justify-center text-sky-300 text-sm font-bold">${esc((l.name || "?").slice(0, 1))}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold truncate">${esc(l.name)}</div>
+                <div class="text-[11px] text-slate-500">${esc(KIND_LABEL[l.kind] || l.kind || "")} · ${when(l.created_date)}</div>
+              </div>
+              <a href="${waLink(l.phone)}" target="_blank" class="btn btn-ghost !py-1 !px-2">واتساب</a>
+            </div>`).join("") : `<p class="text-sm text-slate-500 py-6 text-center">ما كاين حتى طلب دابا</p>`}
+        </div>
+      </div>
+      <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-extrabold text-sm">آخر العروض</h3>
+          <button class="text-xs text-brand font-bold" data-go="offers">شوف كلشي ←</button>
+        </div>
+        <div class="space-y-2">
+          ${(r.recent_offers || []).length ? r.recent_offers.map((o) => `
+            <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5">
+              <div class="w-9 h-9 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-300 text-sm font-bold">⌂</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-bold truncate">${esc(o.property_type)} · ${esc(o.quartier || o.city)}</div>
+                <div class="text-[11px] text-slate-500">${money(o.price_mad)} · ${when(o.created_date)}</div>
+              </div>
+              <span class="pill ${(OFFER_STATUS[o.status] || OFFER_STATUS.new)[1]}">${(OFFER_STATUS[o.status] || OFFER_STATUS.new)[0]}</span>
+            </div>`).join("") : `<p class="text-sm text-slate-500 py-6 text-center">ما كاين حتى عرض دابا</p>`}
+        </div>
+      </div>
+    </div>`;
+  box.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { TAB = b.dataset.go; buildNav(); render(); }));
+}
+
+async function renderLeads(box) {
+  const r = await api("leads");
+  await loadTeam();
+  const isStaff = ["owner", "agent"].includes(ACCOUNT.role);
+  const rows = r.leads || [];
+  box.innerHTML = `
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+      <input id="leadSearch" class="field max-w-xs" placeholder="قلّب بالاسم، الهاتف، المدينة...">
+      <select id="leadFilter" class="field max-w-[180px]">
+        <option value="">كل الحالات</option>
+        ${Object.entries(LEAD_STATUS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("")}
+      </select>
+      <div class="flex-1"></div>
+      <span class="text-xs text-slate-500">${rows.length} طلب</span>
+    </div>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr>
+          <th>الاسم</th><th>الهاتف</th><th>النوع</th><th>المدينة</th><th>التفاصيل</th><th>التاريخ</th>
+          ${isStaff ? "<th>الحالة</th><th>الوكيل</th>" : "<th>الحالة</th>"}<th></th>
+        </tr></thead>
+        <tbody id="leadsBody">${leadRows(rows, isStaff)}</tbody>
+      </table>
+    </div>`;
+
+  const paint = () => {
+    const q = document.getElementById("leadSearch").value.toLowerCase();
+    const st = document.getElementById("leadFilter").value;
+    const filtered = rows.filter((l) => {
+      const hay = [l.name, l.phone, l.city, l.project, l.property_title, l.message].join(" ").toLowerCase();
+      return (!q || hay.includes(q)) && (!st || (l.status || "new") === st);
+    });
+    document.getElementById("leadsBody").innerHTML = leadRows(filtered, isStaff);
+    wireLeadRows(rows);
+  };
+  document.getElementById("leadSearch").addEventListener("input", paint);
+  document.getElementById("leadFilter").addEventListener("change", paint);
+  wireLeadRows(rows);
+
+  function wireLeadRows(all) {
+    box.querySelectorAll("[data-lead-status]").forEach((sel) => {
+      sel.onchange = async () => {
+        try { await api("update_lead", { id: sel.dataset.leadStatus, status: sel.value }); toast("تبدلت الحالة"); const item = all.find((x) => x.id === sel.dataset.leadStatus); if (item) item.status = sel.value; }
+        catch (e) { toast(e.message, false); }
+      };
+    });
+    box.querySelectorAll("[data-lead-assign]").forEach((sel) => {
+      sel.onchange = async () => {
+        try { await api("update_lead", { id: sel.dataset.leadAssign, assigned_to: sel.value }); toast("تعيّن الوكيل"); }
+        catch (e) { toast(e.message, false); }
+      };
+    });
+  }
+}
+
+function leadRows(rows, isStaff) {
+  if (!rows.length) return `<tr><td colspan="9" class="text-center text-slate-500 py-10 text-sm">ما كاين حتى طلب</td></tr>`;
+  return rows.map((l) => {
+    const st = LEAD_STATUS[l.status] || LEAD_STATUS.new;
+    const detail = [KIND_LABEL[l.kind] || l.kind, l.project, l.property_title, l.message].filter(Boolean).join(" · ");
+    return `<tr>
+      <td class="font-bold">${esc(l.name)}</td>
+      <td dir="ltr" class="text-slate-300">${esc(l.phone)}</td>
+      <td><span class="pill bg-white/5 text-slate-300">${esc(KIND_LABEL[l.kind] || l.kind || "-")}</span></td>
+      <td>${esc(l.city || "-")}</td>
+      <td class="max-w-[280px] text-slate-400 text-xs">${esc(detail || "-").slice(0, 160)}</td>
+      <td class="text-xs text-slate-500 whitespace-nowrap">${when(l.created_date)}</td>
+      <td>${isStaff
+        ? `<select class="field !py-1 !text-xs !w-auto" data-lead-status="${l.id}">${Object.entries(LEAD_STATUS).map(([k, v]) => `<option value="${k}" ${(l.status || "new") === k ? "selected" : ""}>${v[0]}</option>`).join("")}</select>`
+        : `<span class="pill ${st[1]}">${st[0]}</span>`}</td>
+      ${isStaff ? `<td><select class="field !py-1 !text-xs !w-auto" data-lead-assign="${l.id}">
+          <option value="">بلا وكيل</option>
+          ${TEAM.filter((t) => t.role === "agent" || t.role === "owner").map((t) => `<option value="${esc(t.name)}" ${l.assigned_to === t.name ? "selected" : ""}>${esc(t.name)}</option>`).join("")}
+        </select></td>` : ""}
+      <td class="whitespace-nowrap">
+        <a href="${waLink(l.phone, "السلام " + (l.name || "") + "، هادي DarekPro")}" target="_blank" class="btn btn-ghost !py-1 !px-2">واتساب</a>
+        <a href="tel:${esc(l.phone)}" class="btn btn-ghost !py-1 !px-2">اتصال</a>
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+async function renderOffers(box) {
+  const r = await api("offers");
+  await loadTeam();
+  const isStaff = ["owner", "agent"].includes(ACCOUNT.role);
+  const offers = r.offers || [];
+  box.innerHTML = `
+    <div class="flex items-center gap-2 mb-4">
+      <input id="offerSearch" class="field max-w-xs" placeholder="قلّب بالاسم، المدينة، الحي...">
+      <div class="flex-1"></div>
+      <span class="text-xs text-slate-500">${offers.length} عرض</span>
+    </div>
+    <div id="offersGrid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>`;
+
+  const paint = () => {
+    const q = document.getElementById("offerSearch").value.toLowerCase();
+    const list = offers.filter((o) => !q || [o.name, o.city, o.quartier, o.property_type, o.description].join(" ").toLowerCase().includes(q));
+    document.getElementById("offersGrid").innerHTML = list.length ? list.map((o) => offerCard(o, isStaff)).join("")
+      : `<div class="card p-8 text-center text-slate-500 text-sm md:col-span-2 xl:col-span-3">ما كاين حتى عرض دابا</div>`;
+    box.querySelectorAll("[data-publish]").forEach((b) => b.onclick = () => { const o = offers.find((x) => x.id === b.dataset.publish); openPublish(o); });
+    box.querySelectorAll("[data-offer-status]").forEach((sel) => sel.onchange = async () => {
+      try { await api("update_offer", { id: sel.dataset.offerStatus, status: sel.value }); toast("تبدلت الحالة"); render(); } catch (e) { toast(e.message, false); }
+    });
+    box.querySelectorAll("[data-offer-assign]").forEach((sel) => sel.onchange = async () => {
+      try { await api("update_offer", { id: sel.dataset.offerAssign, assigned_to: sel.value }); toast("تعيّن الوكيل"); } catch (e) { toast(e.message, false); }
+    });
+  };
+  document.getElementById("offerSearch").addEventListener("input", paint);
+  paint();
+}
+
+function offerCard(o, isStaff) {
+  const st = OFFER_STATUS[o.status] || OFFER_STATUS.new;
+  const photos = String(o.photo_urls || "").split(/[\n,;]+/).map((s) => s.trim()).filter((s) => /^https?:/i.test(s));
+  return `<div class="card overflow-hidden flex flex-col">
+    <div class="h-40 bg-slate-800 relative">
+      ${photos[0] ? `<img src="${esc(photos[0])}" class="w-full h-full object-cover" alt="">` : `<div class="w-full h-full flex items-center justify-center text-slate-600 text-4xl">⌂</div>`}
+      <span class="pill ${st[1]} absolute top-2 right-2">${st[0]}</span>
+      <span class="pill bg-black/60 text-white absolute top-2 left-2">${esc(o.property_type || "")}</span>
+    </div>
+    <div class="p-4 flex-1 flex flex-col gap-1.5">
+      <div class="font-extrabold text-sm">${esc(o.quartier || o.city || "")} · ${esc(o.city || "")}</div>
+      <div class="text-brand font-extrabold">${money(o.price_mad)}</div>
+      <div class="text-xs text-slate-400">${esc(o.surface || 0)} م² · ${esc(o.rooms || 0)} غرف · ${o.transaction_type === "rent" ? "كراء" : "بيع"}</div>
+      <div class="text-xs text-slate-400 mt-1">👤 ${esc(o.name)} · <span dir="ltr">${esc(o.phone)}</span></div>
+      ${o.description ? `<p class="text-xs text-slate-500 line-clamp-2 mt-1">${esc(o.description)}</p>` : ""}
+      ${o.admin_note ? `<p class="text-[11px] text-amber-300/80 mt-1">📝 ${esc(o.admin_note)}</p>` : ""}
+      <div class="mt-auto pt-3 flex flex-wrap items-center gap-2">
+        ${isStaff && o.status !== "published" ? `<button class="btn btn-primary" data-publish="${o.id}">نشر فالموقع</button>` : ""}
+        ${o.status === "published" ? `<span class="pill bg-emerald-500/15 text-emerald-300">كاين فالموقع ✓</span>` : ""}
+        ${isStaff ? `<select class="field !py-1 !text-xs !w-auto" data-offer-status="${o.id}">
+          ${Object.entries(OFFER_STATUS).map(([k, v]) => `<option value="${k}" ${(o.status || "new") === k ? "selected" : ""}>${v[0]}</option>`).join("")}
+        </select>` : ""}
+        ${isStaff ? `<select class="field !py-1 !text-xs !w-auto" data-offer-assign="${o.id}">
+          <option value="">بلا وكيل</option>
+          ${TEAM.filter((t) => t.role === "agent" || t.role === "owner").map((t) => `<option value="${esc(t.name)}" ${o.assigned_to === t.name ? "selected" : ""}>${esc(t.name)}</option>`).join("")}
+        </select>` : ""}
+        <a href="${waLink(o.phone, "السلام " + (o.name || "") + "، بخصوص العقار اللي عرضتي على DarekPro")}" target="_blank" class="btn btn-ghost !py-1 !px-2">واتساب</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openPublish(o) {
+  if (!o) return;
+  const photos = String(o.photo_urls || "").split(/[\n,;]+/).map((s) => s.trim()).filter((s) => /^https?:/i.test(s));
+  const defTitle = `${o.property_type || "Appartement"} ${o.transaction_type === "rent" ? "à louer" : "à vendre"} - ${o.quartier || o.city || ""}`;
+  openModal("نشر العرض فالموقع", `
+    <div class="grid sm:grid-cols-2 gap-3">
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">عنوان الإعلان</span>
+        <input id="pubTitle" class="field" value="${esc(defTitle)}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">الثمن (د.م)</span>
+        <input id="pubPrice" type="number" class="field" value="${esc(o.price_mad || 0)}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">نوع العرض (tag)</span>
+        <input id="pubTag" class="field" value="Nouveau" placeholder="Coup de cœur, Exclusivité..."></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">المستشار</span>
+        <input id="pubAdvisor" class="field" value="${esc(ACCOUNT.name)}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">عدد الحمامات</span>
+        <input id="pubBath" type="number" class="field" value="1"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">صورة 1 (رابط)</span>
+        <input id="pubImg1" class="field" dir="ltr" value="${esc(photos[0] || "")}"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">صورة 2 (رابط)</span>
+        <input id="pubImg2" class="field" dir="ltr" value="${esc(photos[1] || "")}"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">المزايا (فرقهم بفاصلة)</span>
+        <input id="pubFeat" class="field" placeholder="Ascenseur, Parking, Terrasse"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">الوصف</span>
+        <textarea id="pubDesc" rows="3" class="field">${esc(o.description || "")}</textarea></label>
+    </div>
+    <p class="text-xs text-slate-500 mt-3">من بعد النشر، الإعلان كيبان فالموقع أوتوماتيكياً وكيتسجل فالعقارات.</p>
+  `, async () => {
+    await api("publish_offer", {
+      id: o.id,
+      title: val("pubTitle"), price_mad: val("pubPrice"), tag: val("pubTag"), advisor: val("pubAdvisor"),
+      bathrooms: val("pubBath"), image1: val("pubImg1"), image2: val("pubImg2"),
+      features: val("pubFeat"), description: val("pubDesc"),
+    });
+    toast("تنشر العرض فالموقع ✓");
+    closeModal();
+    render();
+  });
+}
+
+async function renderListings(box) {
+  const r = await api("listings");
+  const isStaff = ["owner", "agent"].includes(ACCOUNT.role);
+  const rows = r.listings || [];
+  box.innerHTML = `
+    <div class="flex items-center gap-2 mb-4">
+      <span class="text-xs text-slate-500">${rows.length} عقار</span>
+      <div class="flex-1"></div>
+      ${isStaff ? `<button id="newListing" class="btn btn-primary">+ عقار جديد</button>` : ""}
+    </div>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>العقار</th><th>المدينة</th><th>الثمن</th><th>المساحة</th><th>الحالة</th><th>المصدر</th>${isStaff ? "<th></th>" : ""}</tr></thead>
+        <tbody>
+          ${rows.length ? rows.map((l) => `<tr>
+            <td>
+              <div class="flex items-center gap-2">
+                ${l.image1 ? `<img src="${esc(l.image1)}" class="w-10 h-10 rounded-lg object-cover" alt="">` : `<div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-slate-600">⌂</div>`}
+                <div class="min-w-0">
+                  <div class="font-bold truncate max-w-[240px]">${esc(l.title)}</div>
+                  <div class="text-[11px] text-slate-500">${esc(l.type || "")} · ${esc(l.quartier || "")}</div>
+                </div>
+              </div>
+            </td>
+            <td>${esc(l.city)}</td>
+            <td class="font-bold text-brand whitespace-nowrap">${money(l.price_mad)}</td>
+            <td>${esc(l.surface || 0)} م²</td>
+            <td>${l.published !== false ? `<span class="pill bg-emerald-500/15 text-emerald-300">ظاهر</span>` : `<span class="pill bg-slate-500/20 text-slate-400">مخفي</span>`}</td>
+            <td class="text-xs text-slate-500">${esc(l.source || "")}</td>
+            ${isStaff ? `<td class="whitespace-nowrap">
+              <button class="btn btn-ghost !py-1 !px-2" data-edit-listing="${l.id}">تعديل</button>
+              <button class="btn btn-ghost !py-1 !px-2" data-toggle-listing="${l.id}">${l.published !== false ? "خبي" : "ظهر"}</button>
+              <button class="btn btn-danger !py-1 !px-2" data-del-listing="${l.id}">حذف</button>
+            </td>` : ""}
+          </tr>`).join("") : `<tr><td colspan="7" class="text-center text-slate-500 py-10 text-sm">ما كاين حتى عقار</td></tr>`}
+        </tbody>
+      </table>
+    </div>`;
+
+  if (!isStaff) return;
+  document.getElementById("newListing").onclick = () => openListing(null);
+  box.querySelectorAll("[data-edit-listing]").forEach((b) => b.onclick = () => openListing(rows.find((x) => x.id === b.dataset.editListing)));
+  box.querySelectorAll("[data-toggle-listing]").forEach((b) => b.onclick = async () => {
+    try { const res = await api("toggle_listing", { id: b.dataset.toggleListing }); toast(res.published ? "ولى ظاهر فالموقع" : "تحبس من الموقع"); render(); } catch (e) { toast(e.message, false); }
+  });
+  box.querySelectorAll("[data-del-listing]").forEach((b) => b.onclick = async () => {
+    if (!confirm("واش متأكد بغيت تحذف هاد العقار؟")) return;
+    try { await api("delete_listing", { id: b.dataset.delListing }); toast("تحذف"); render(); } catch (e) { toast(e.message, false); }
+  });
+}
+
+function openListing(l) {
+  const isNew = !l;
+  const v = (k, d = "") => esc((l && l[k] != null) ? l[k] : d);
+  openModal(isNew ? "عقار جديد" : "تعديل العقار", `
+    <div class="grid sm:grid-cols-2 gap-3">
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">العنوان *</span><input id="lTitle" class="field" value="${v("title")}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">المدينة *</span><input id="lCity" class="field" value="${v("city")}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">الحي</span><input id="lQuartier" class="field" value="${v("quartier")}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">النوع</span>
+        <select id="lType" class="field">${["Appartement", "Villa", "Duplex", "Riad", "Terrain", "Bureau", "Magasin"].map((t) => `<option ${((l && l.type) === t) ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">العملية</span>
+        <select id="lMode" class="field"><option value="buy" ${(l && l.mode === "buy") || !l ? "selected" : ""}>بيع</option><option value="rent" ${l && l.mode === "rent" ? "selected" : ""}>كراء</option></select></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">الثمن (د.م)</span><input id="lPrice" type="number" class="field" value="${v("price_mad", 0)}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">المساحة (م²)</span><input id="lSurface" type="number" class="field" value="${v("surface", 0)}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">عدد الغرف</span><input id="lRooms" type="number" class="field" value="${v("rooms", 0)}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">عدد الحمامات</span><input id="lBath" type="number" class="field" value="${v("bathrooms", 0)}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">الطابق</span><input id="lFloor" class="field" value="${v("floor")}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">نوع العرض (tag)</span><input id="lTag" class="field" value="${v("tag")}" placeholder="Coup de cœur"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">المستشار</span><input id="lAdvisor" class="field" value="${v("advisor", ACCOUNT.name)}"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">صورة 1 (رابط)</span><input id="lImg1" class="field" dir="ltr" value="${v("image1")}"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">صورة 2 (رابط)</span><input id="lImg2" class="field" dir="ltr" value="${v("image2")}"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">المزايا (فرقهم بفاصلة)</span><input id="lFeat" class="field" value="${v("features")}" placeholder="Ascenseur, Parking"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">الوصف</span><textarea id="lDesc" rows="3" class="field">${v("description")}</textarea></label>
+      <label class="sm:col-span-2 flex items-center gap-2 text-sm">
+        <input id="lPublished" type="checkbox" ${(!l || l.published !== false) ? "checked" : ""} class="w-4 h-4 accent-emerald-500">
+        <span>ظاهر فالموقع</span>
+      </label>
+    </div>
+  `, async () => {
+    await api("save_listing", {
+      id: l ? l.id : "",
+      title: val("lTitle"), city: val("lCity"), quartier: val("lQuartier"), type: val("lType"),
+      mode: val("lMode"), price_mad: val("lPrice"), surface: val("lSurface"), rooms: val("lRooms"),
+      bathrooms: val("lBath"), floor: val("lFloor"), tag: val("lTag"), advisor: val("lAdvisor"),
+      image1: val("lImg1"), image2: val("lImg2"), features: val("lFeat"), description: val("lDesc"),
+      published: document.getElementById("lPublished").checked,
+    });
+    toast(isNew ? "تزاد العقار ✓" : "تعدل العقار ✓");
+    closeModal();
+    render();
+  });
+}
+
+async function renderTeam(box) {
+  const r = await api("team");
+  const team = r.team || [];
+  const isOwner = ACCOUNT.role === "owner";
+  box.innerHTML = `
+    <div class="flex items-center gap-2 mb-4">
+      <span class="text-xs text-slate-500">${team.length} حساب</span>
+      <div class="flex-1"></div>
+      ${isOwner ? `<button id="newAccount" class="btn btn-primary">+ حساب جديد</button>` : ""}
+    </div>
+    <div class="card overflow-x-auto">
+      <table>
+        <thead><tr><th>الاسم</th><th>الهاتف</th><th>الدور</th><th>المدينة</th><th>الحالة</th><th>آخر دخول</th>${isOwner ? "<th></th>" : ""}</tr></thead>
+        <tbody>
+          ${team.map((t) => `<tr>
+            <td class="font-bold">${esc(t.name)}</td>
+            <td dir="ltr" class="text-slate-300">${esc(t.phone)}</td>
+            <td><span class="pill ${t.role === "owner" ? "bg-brand/15 text-brand" : t.role === "agent" ? "bg-sky-500/15 text-sky-300" : "bg-white/5 text-slate-300"}">${ROLE_LABEL[t.role] || t.role}</span></td>
+            <td>${esc(t.city || "-")}</td>
+            <td>${t.active ? `<span class="pill bg-emerald-500/15 text-emerald-300">نشط</span>` : `<span class="pill bg-slate-500/20 text-slate-400">موقوف</span>`}</td>
+            <td class="text-xs text-slate-500">${t.last_login ? when(t.last_login) : "باقي"}</td>
+            ${isOwner ? `<td class="whitespace-nowrap">
+              <button class="btn btn-ghost !py-1 !px-2" data-edit-acc="${t.id}">تعديل</button>
+              ${t.id !== ACCOUNT.id ? `<button class="btn btn-danger !py-1 !px-2" data-del-acc="${t.id}">حذف</button>` : ""}
+            </td>` : ""}
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="card p-4 mt-4 text-xs text-slate-400 leading-relaxed">
+      <strong class="text-slate-200">الأدوار:</strong>
+      المسؤول كيشوف ويتحكم فكلشي (طلبات، عروض، عقارات، حسابات). الوكيل كيشوف الطلبات والعروض ويكدر ينشر ويعدل العقارات. الزبون كيشوف غير الطلبات والعروض اللي صيفط هو.
+    </div>`;
+
+  if (!isOwner) return;
+  document.getElementById("newAccount").onclick = () => openAccount(null);
+  box.querySelectorAll("[data-edit-acc]").forEach((b) => b.onclick = () => openAccount(team.find((x) => x.id === b.dataset.editAcc)));
+  box.querySelectorAll("[data-del-acc]").forEach((b) => b.onclick = async () => {
+    if (!confirm("تحذف هاد الحساب؟")) return;
+    try { await api("delete_account", { id: b.dataset.delAcc }); toast("تحذف الحساب"); render(); } catch (e) { toast(e.message, false); }
+  });
+}
+
+function openAccount(a) {
+  const isNew = !a;
+  const v = (k, d = "") => esc((a && a[k] != null) ? a[k] : d);
+  openModal(isNew ? "حساب جديد" : "تعديل الحساب", `
+    <div class="grid sm:grid-cols-2 gap-3">
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">الاسم *</span><input id="aName" class="field" value="${v("name")}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">الهاتف (للدخول) *</span><input id="aPhone" class="field" dir="ltr" value="${v("phone")}"></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">الدور</span>
+        <select id="aRole" class="field">
+          <option value="agent" ${a && a.role === "agent" ? "selected" : ""}>وكيل</option>
+          <option value="client" ${(a && a.role === "client") || isNew ? "selected" : ""}>زبون</option>
+          <option value="owner" ${a && a.role === "owner" ? "selected" : ""}>مسؤول</option>
+        </select></label>
+      <label><span class="block text-xs font-bold text-slate-400 mb-1">المدينة</span><input id="aCity" class="field" value="${v("city")}"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">الإيميل</span><input id="aEmail" class="field" dir="ltr" value="${v("email")}"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">${isNew ? "كلمة السر *" : "كلمة سر جديدة (خليها خاوية إلا ما بغيتيش تبدلها)"}</span><input id="aPass" class="field" dir="ltr" placeholder="6 حروف على الأقل"></label>
+      <label class="sm:col-span-2"><span class="block text-xs font-bold text-slate-400 mb-1">ملاحظات</span><input id="aNotes" class="field" value="${v("notes")}"></label>
+      <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input id="aActive" type="checkbox" ${(!a || a.active) ? "checked" : ""} class="w-4 h-4 accent-emerald-500"><span>الحساب نشط</span></label>
+    </div>
+  `, async () => {
+    await api("save_account", {
+      id: a ? a.id : "",
+      name: val("aName"), phone: val("aPhone"), role: val("aRole"), city: val("aCity"),
+      email: val("aEmail"), password: val("aPass"), notes: val("aNotes"),
+      active: document.getElementById("aActive").checked,
+    });
+    toast(isNew ? "تزاد الحساب ✓" : "تعدل الحساب ✓");
+    closeModal();
+    render();
+  });
+}
+
+function renderSettings(box) {
+  box.innerHTML = `
+    <div class="grid lg:grid-cols-2 gap-4">
+      <form id="pwForm" class="card p-5 space-y-3">
+        <h3 class="font-extrabold">تبديل كلمة السر</h3>
+        <label class="block"><span class="block text-xs font-bold text-slate-400 mb-1">كلمة السر الحالية</span><input id="pwCurrent" type="password" class="field" dir="ltr"></label>
+        <label class="block"><span class="block text-xs font-bold text-slate-400 mb-1">كلمة السر الجديدة</span><input id="pwNext" type="password" class="field" dir="ltr"></label>
+        <label class="block"><span class="block text-xs font-bold text-slate-400 mb-1">عاود كتبها</span><input id="pwAgain" type="password" class="field" dir="ltr"></label>
+        <button class="btn btn-primary" type="submit">حفظ</button>
+      </form>
+      <div class="card p-5">
+        <h3 class="font-extrabold mb-2">الحساب</h3>
+        <div class="text-sm space-y-1 text-slate-300">
+          <div>الاسم: <b>${esc(ACCOUNT.name)}</b></div>
+          <div>الدور: <b>${ROLE_LABEL[ACCOUNT.role] || ""}</b></div>
+          <div dir="ltr" class="text-right">${esc(ACCOUNT.phone)}</div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-line text-xs text-slate-500 leading-relaxed">
+          هاد اللوحة كتخدم مباشرة مع Base44. كل شي كيتبدل هنا كيبان فالموقع دغيا، والطلبات كتتسجل أوتوماتيكياً فـ Google Sheets.
+        </div>
+        <button id="logoutBtn2" class="btn btn-ghost mt-4">خروج</button>
+      </div>
+    </div>`;
+
+  document.getElementById("logoutBtn2").onclick = () => logout(false);
+  document.getElementById("pwForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const cur = document.getElementById("pwCurrent").value;
+    const next = document.getElementById("pwNext").value;
+    const again = document.getElementById("pwAgain").value;
+    if (next !== again) return toast("كلمتين السر ماشي كيفكيف", false);
+    try {
+      const res = await callFn("darekProAuth", { action: "change_password", token: TOKEN, current_password: cur, new_password: next });
+      if (!res.ok) throw new Error(res.error === "wrong_password" ? "كلمة السر الحالية ماشي صحيحة" : "ما قدرناش نبدلو (6 حروف على الأقل)");
+      toast("تبدلت كلمة السر ✓");
+      e.target.reset();
+    } catch (ex) { toast(ex.message, false); }
+  };
+}
+
+/* ---------- modal ---------- */
+function openModal(title, bodyHtml, onSubmit) {
+  const root = document.getElementById("modalRoot");
+  root.innerHTML = `
+    <div class="modal-backdrop" id="backdrop">
+      <div class="card w-full max-w-2xl p-5 my-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-extrabold text-lg">${esc(title)}</h3>
+          <button id="modalClose" class="text-slate-400 hover:text-white text-xl leading-none">✕</button>
+        </div>
+        <div id="modalBody">${bodyHtml}</div>
+        <div class="flex items-center gap-2 justify-end mt-5 pt-4 border-t border-line">
+          <button id="modalCancel" class="btn btn-ghost">إلغاء</button>
+          <button id="modalSave" class="btn btn-primary">حفظ</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById("modalClose").onclick = closeModal;
+  document.getElementById("modalCancel").onclick = closeModal;
+  document.getElementById("backdrop").onclick = (e) => { if (e.target.id === "backdrop") closeModal(); };
+  document.getElementById("modalSave").onclick = async () => {
+    const btn = document.getElementById("modalSave");
+    btn.disabled = true; btn.textContent = "كنسجل...";
+    try { await onSubmit(); }
+    catch (ex) { toast(ex.message, false); }
+    finally { btn.disabled = false; btn.textContent = "حفظ"; }
+  };
+}
+function closeModal() { document.getElementById("modalRoot").innerHTML = ""; }
+function val(id) { const el = document.getElementById(id); return el ? el.value : ""; }
+
+/* ---------- start ---------- */
+(async function start() {
+  if (!TOKEN) return;
+  try {
+    const res = await callFn("darekProAuth", { action: "me", token: TOKEN });
+    if (!res.ok) { logout(true); return; }
+    ACCOUNT = res.account;
+    await boot();
+  } catch { logout(true); }
+})();
+</script>
+</body>
+</html>
