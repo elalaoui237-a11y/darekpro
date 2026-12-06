@@ -1876,7 +1876,7 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="${labelCls}">${L.name}</label>
-                                    <input id="offerName" type="text" required placeholder="Ex: Youssef Benali" class="${inputCls}">
+                                    <input id="offerName" type="text" required placeholder="${isAr ? 'مثال: يوسف بنعلي' : 'Ex: Youssef Benali'}" class="${inputCls}">
                                 </div>
                                 <div>
                                     <label class="${labelCls}">${L.phone}</label>
@@ -1891,7 +1891,7 @@
                                 </div>
                                 <div>
                                     <label class="${labelCls}">${L.quartier}</label>
-                                    <input id="offerQuartier" type="text" placeholder="Ex: Maârif" class="${inputCls}">
+                                    <input id="offerQuartier" type="text" placeholder="${isAr ? 'مثال: المعاريف' : 'Ex: Maârif'}" class="${inputCls}">
                                 </div>
                             </div>
 
@@ -1926,7 +1926,7 @@
 
                             <div>
                                 <label class="${labelCls}">${L.about}</label>
-                                <textarea id="offerDesc" rows="3" class="${inputCls}" placeholder="Ex: 3ème étage, ascenseur, parking, proche tramway..."></textarea>
+                                <textarea id="offerDesc" rows="3" class="${inputCls}" placeholder="${isAr ? 'مثال: الطابق الثالث، أسانسير، باركينغ، قريب من الطرامواي...' : 'Ex: 3ème étage, ascenseur, parking, proche tramway...'}"></textarea>
                             </div>
 
                             <div>
