@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarekPro | Acheter, Vendre, Louer & Estimer votre bien au Maroc</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Cairo for Arabic support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+                        arabic: ['"Cairo"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            200: '#A7F3D0',
+                            500: '#10B981',
+                            600: '#00A86B', // Yakeey-inspired emerald green
+                            700: '#047857',
+                            800: '#065F46',
+                            900: '#064E3B',
+                        },
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#020617'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+                        'glow': '0 0 25px rgba(0, 168, 107, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        [dir="rtl"] body {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+        }
+        
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #00A86B;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            cursor: pointer;
+            margin-top: -7px;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #E2E8F0;
+            border-radius: 999px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 85% 15%, rgba(0, 168, 107, 0.12) 0%, transparent 45%),
+                        radial-gradient(circle at 10% 80%, rgba(15, 23, 42, 0.06) 0%, transparent 50%),
+                        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-navy-900 text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-600 text-white uppercase tracking-wide" data-i18n="badge_new">Nouveau</span>
+                <span data-i18n="top_banner_text">Offre Express : Vendez votre appartement à Casablanca ou Rabat en 10 jours cash !</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openSellModal('express')" class="underline font-semibold text-brand-200 hover:text-white transition" data-i18n="top_banner_cta">Tester l'éligibilité →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-glow group-hover:scale-105 transition">
+                        <i data-lucide="home" class="w-5 h-5 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight text-navy-900">Darek<span class="text-brand-600">Pro</span></span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-400 -mt-1" data-i18n="brand_tagline">Immobilier Vérifié Maroc</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+                    <a href="#marketplace" onclick="setSearchTab('buy')" class="hover:text-brand-600 transition py-2" data-i18n="nav_buy">Acheter</a>
+                    <a href="#marketplace" onclick="setSearchTab('rent')" class="hover:text-brand-600 transition py-2" data-i18n="nav_rent">Louer</a>
+                    <button onclick="openSellModal('sell')" class="hover:text-brand-600 transition py-2" data-i18n="nav_sell">Vendre</button>
+                    <button onclick="openOfferModal()" class="hover:text-brand-600 transition py-2" data-i18n="nav_offer">Proposer un bien</button>
+                    <a href="#estimation-section" class="flex items-center gap-1.5 text-brand-600 font-bold hover:text-brand-700 transition py-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span data-i18n="nav_estimate">Estimation Gratuite</span>
+                    </a>
+                    <a href="#price-map" class="hover:text-brand-600 transition py-2" data-i18n="nav_prices">Carte des Prix</a>
+                    <a href="#mortgage-simulator" class="hover:text-brand-600 transition py-2" data-i18n="nav_finance">Financement</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Saved Favorites Counter -->
+                    <button onclick="toggleFavoritesFilter()" id="favHeaderBtn" class="relative p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:text-rose-500 hover:border-rose-200 hover:bg-rose-50/50 transition" title="Mes favoris">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                        <span id="favCountBadge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Language Switcher FR / AR -->
+                    <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-navy-900 hover:bg-slate-50 transition flex items-center gap-1.5">
+                        <i data-lucide="globe" class="w-4 h-4 text-brand-600"></i>
+                        <span id="langLabel">العربية</span>
+                    </button>
+
+                    <!-- Devenir Conseiller CTA (Desktop) -->
+                    <button onclick="openSellModal('advisor')" class="hidden xl:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-navy-900/15 text-sm font-bold text-navy-900 hover:bg-slate-100 transition" data-i18n="nav_advisor">
+                        Devenir Conseiller
+                    </button>
+
+                    <!-- Primary CTA -->
+                    <a href="#estimation-section" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm hover:shadow-glow transition">
+                        <span data-i18n="cta_estimate_short">Estimer mon bien</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-navy-900">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-3 shadow-xl">
+            <a href="#marketplace" onclick="setSearchTab('buy'); toggleMobileMenu()" class="block py-2 font-semibold text-slate-800" data-i18n="nav_buy">Acheter</a>
+            <a href="#marketplace" onclick="setSearchTab('rent'); toggleMobileMenu()" class="block py-2 font-semibold text-slate-800" data-i18n="nav_rent">Louer</a>
+            <button onclick="openSellModal('sell'); toggleMobileMenu()" class="block w-full text-left py-2 font-semibold text-slate-800" data-i18n="nav_sell">Vendre un bien</button>
+            <button onclick="openOfferModal(); toggleMobileMenu()" class="block w-full text-left py-2 font-bold text-brand-600" data-i18n="nav_offer">Proposer un bien</button>
+            <a href="#estimation-section" onclick="toggleMobileMenu()" class="block py-2 font-bold text-brand-600" data-i18n="nav_estimate">Estimation Gratuite en 2 min</a>
+            <a href="#price-map" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-slate-800" data-i18n="nav_prices">Carte des Prix au m²</a>
+            <a href="#mortgage-simulator" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-slate-800" data-i18n="nav_finance">Simulateur Crédit & Notaire</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+                <button onclick="openSellModal('advisor'); toggleMobileMenu()" class="w-full py-2.5 rounded-xl border border-slate-300 font-bold text-sm text-navy-900" data-i18n="nav_advisor">Devenir Conseiller Indépendant</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION WITH MULTI-TAB SEARCH ENGINE -->
+    <section class="hero-gradient pt-10 pb-16 sm:pt-14 sm:pb-24 border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs sm:text-sm font-bold mb-5">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-brand-600"></i>
+                    <span data-i18n="hero_pill">100% Biens vérifiés • Accompagnement de A à Z au Maroc</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-navy-900 tracking-tight leading-[1.15] mb-5" data-i18n="hero_title">
+                    L'immobilier au Maroc, <span class="text-brand-600">simple, transparent</span> et au juste prix.
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed" data-i18n="hero_subtitle">
+                    Achetez un bien vérifié sans mauvaises surprises, louez en toute confiance ou estimez gratuitement la valeur réelle de votre propriété en 2 minutes.
+                </p>
+            </div>
+
+            <!-- Interactive Multi-Tab Search Box -->
+            <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-soft border border-slate-200/90 p-3 sm:p-5">
+                
+                <!-- Action Tabs -->
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 pb-4 mb-4 border-b border-slate-100">
+                    <button onclick="setSearchTab('buy')" id="tab-buy" class="search-tab px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold transition bg-navy-900 text-white shadow-sm" data-i18n="tab_buy">
+                        Acheter
+                    </button>
+                    <button onclick="setSearchTab('rent')" id="tab-rent" class="search-tab px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100" data-i18n="tab_rent">
+                        Louer
+                    </button>
+                    <button onclick="setSearchTab('estimate')" id="tab-estimate" class="search-tab px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+                        <i data-lucide="calculator" class="w-4 h-4 text-brand-600"></i>
+                        <span data-i18n="tab_estimate">Estimer mon bien</span>
+                    </button>
+                    <button onclick="setSearchTab('express')" id="tab-express" class="search-tab px-4 sm:px-6 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+                        <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+                        <span data-i18n="tab_express">Vendre en 10 jours</span>
+                    </button>
+                </div>
+
+                <!-- Search Fields (Buy / Rent View) -->
+                <div id="search-panel-listings" class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-end">
+                    <!-- City & Quartier -->
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 px-1" data-i18n="label_location">Ville ou Quartier</label>
+                        <div class="relative">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <select id="searchLocation" class="w-full pl-10 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition">
+                                <option value="all">Tout le Maroc (Casablanca, Rabat, Salé...)</option>
+                                <optgroup label="Casablanca">
+                                    <option value="Casablanca">Casablanca (Tous quartiers)</option>
+                                    <option value="Maârif">Casablanca - Maârif</option>
+                                    <option value="CFC">Casablanca - Casa Finance City (CFC)</option>
+                                    <option value="Bourgogne">Casablanca - Bourgogne / Ain Diab</option>
+                                </optgroup>
+                                <optgroup label="Rabat & Salé">
+                                    <option value="Rabat">Rabat (Tous quartiers)</option>
+                                    <option value="Hay Riad">Rabat - Hay Riad</option>
+                                    <option value="Agdal">Rabat - Agdal</option>
+                                    <option value="Salé">Salé (Salé El Jadida / Marina)</option>
+                                </optgroup>
+                                <optgroup label="Autres grandes villes">
+                                    <option value="Marrakech">Marrakech - Guéliz / Hivernage</option>
+                                    <option value="Tanger">Tanger - Malabata / Centre</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Property Type -->
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 px-1" data-i18n="label_type">Type de bien</label>
+                        <div class="relative">
+                            <i data-lucide="building-2" class="w-4 h-4 text-brand-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <select id="searchType" class="w-full pl-10 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition">
+                                <option value="all">Tous types de biens</option>
+                                <option value="Appartement">Appartement</option>
+                                <option value="Villa">Villa & Maison</option>
+                                <option value="Bureau">Bureau & Commerce</option>
+                                <option value="Terrain">Terrain</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Max Budget -->
+                    <div class="md:col-span-3">
+                        <div class="flex justify-between items-center mb-1.5 px-1">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-400" data-i18n="label_budget">Budget Max</label>
+                            <span id="budgetDisplay" class="text-xs font-extrabold text-brand-600">Illimité</span>
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="banknote" class="w-4 h-4 text-brand-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <select id="searchBudget" onchange="updateBudgetLabel()" class="w-full pl-10 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition">
+                                <option value="999999999">Budget Illimité</option>
+                                <option value="800000">Max 800 000 MAD</option>
+                                <option value="1200000">Max 1 200 000 MAD</option>
+                                <option value="1800000">Max 1 800 000 MAD</option>
+                                <option value="2500000">Max 2 500 000 MAD</option>
+                                <option value="4500000">Max 4 500 000 MAD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Search Button -->
+                    <div class="md:col-span-2">
+                        <button onclick="executeHeroSearch()" class="w-full py-3.5 px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md hover:shadow-glow transition flex items-center justify-center gap-2">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <span data-i18n="btn_search">Rechercher</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick CTA Panel when Estimate or Express Tab is clicked -->
+                <div id="search-panel-estimate" class="hidden py-3 px-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="line-chart" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base">Connaissez le vrai prix de votre bien au m²</h3>
+                            <p class="text-sm text-slate-600">Basé sur les transactions réelles enregistrées dans votre quartier au Maroc.</p>
+                        </div>
+                    </div>
+                    <a href="#estimation-section" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm text-center shadow-sm transition shrink-0">
+                        Démarrer l'estimation gratuite →
+                    </a>
+                </div>
+
+                <div id="search-panel-express" class="hidden py-3 px-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-navy-900 text-base">Besoin de vendre rapidement ? Offre ferme en 48h</h3>
+                            <p class="text-sm text-slate-600">Zéro visite inutile, paiement sécurisé chez le notaire sous 10 jours ouvrés.</p>
+                        </div>
+                    </div>
+                    <button onclick="openSellModal('express')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm text-center shadow-sm transition shrink-0">
+                        Recevoir une offre express →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trust & Key Metrics Strip -->
+            <div class="max-w-5xl mx-auto mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
+                <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-slate-200/70">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">+4 200</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5" data-i18n="stat_1">Biens vérifiés sur place</div>
+                </div>
+                <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-slate-200/70">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-brand-600">2%</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5" data-i18n="stat_2">Honoraires transparents</div>
+                </div>
+                <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-slate-200/70">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">10 jours</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5" data-i18n="stat_3">Option vente express</div>
+                </div>
+                <div class="bg-white/80 backdrop-blur rounded-2xl p-4 border border-slate-200/70">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-navy-900">4.9 / 5</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5" data-i18n="stat_4">Satisfaction clients Maroc</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE VERIFIED PROPERTIES MARKETPLACE -->
+    <section id="marketplace" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header & Controls -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <div class="inline-flex items-center gap-1.5 text-brand-600 font-bold text-xs uppercase tracking-wider mb-2">
+                    <i data-lucide="badge-check" class="w-4 h-4"></i>
+                    <span data-i18n="market_kicker">Catalogue Exclusif & Vérifié</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight" data-i18n="market_title">
+                    Biens 100% Vérifiés disponibles
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1" data-i18n="market_subtitle">
+                    Titres fonciers contrôlés, photos HD réelles et prix validés par nos conseillers locaux.
+                </p>
+            </div>
+
+            <!-- Proposer un bien CTA -->
+            <button onclick="openOfferModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold shadow-sm transition shrink-0">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-brand-400"></i>
+                <span data-i18n="cta_offer">Proposer mon bien</span>
+            </button>
+
+            <!-- Transaction Mode Switch & Sort -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="inline-flex rounded-xl bg-slate-200/70 p-1">
+                    <button onclick="setTransactionFilter('buy')" id="filter-mode-buy" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-navy-900 shadow-sm transition">
+                        À Vendre
+                    </button>
+                    <button onclick="setTransactionFilter('rent')" id="filter-mode-rent" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition">
+                        À Louer
+                    </button>
+                </div>
+
+                <select id="sortSelect" onchange="renderProperties()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-600">
+                    <option value="featured">Trier : Recommandés</option>
+                    <option value="price_asc">Prix : Croissant</option>
+                    <option value="price_desc">Prix : Décroissant</option>
+                    <option value="surface_desc">Surface : Plus grand</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- City Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar">
+            <button onclick="setCityFilter('all')" class="city-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy-900 text-white whitespace-nowrap transition" data-city="all">
+                Toutes les villes
+            </button>
+            <button onclick="setCityFilter('Casablanca')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Casablanca">
+                Casablanca
+            </button>
+            <button onclick="setCityFilter('Rabat')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Rabat">
+                Rabat
+            </button>
+            <button onclick="setCityFilter('Salé')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Salé">
+                Salé
+            </button>
+            <button onclick="setCityFilter('Marrakech')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Marrakech">
+                Marrakech
+            </button>
+            <button onclick="setCityFilter('Tanger')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Tanger">
+                Tanger
+            </button>
+            <button onclick="resetFilters()" id="resetFiltersBtn" class="hidden px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 whitespace-nowrap transition">
+                Réinitialiser filtres ✕
+            </button>
+        </div>
+
+        <!-- Active Filter Results Counter -->
+        <div class="flex items-center justify-between mb-6 text-sm text-slate-500">
+            <span id="resultsCountText" class="font-semibold">Affichage de 9 biens vérifiés</span>
+            <span id="favFilterNotice" class="hidden text-rose-600 font-bold flex items-center gap-1">
+                <i data-lucide="heart" class="w-4 h-4 fill-rose-500"></i> Filtre : Mes biens favoris uniquement
+            </span>
+        </div>
+
+        <!-- Properties Grid -->
+        <div id="propertiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Dynamically injected property cards -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+            <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-2">Aucun bien ne correspond à ces critères</h3>
+            <p class="text-slate-500 text-sm mb-6 max-w-md mx-auto">Essayez d'augmenter votre budget maximum ou de réinitialiser les filtres de recherche.</p>
+            <button onclick="resetFilters()" class="px-6 py-3 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 transition">
+                Voir tous les biens disponibles
+            </button>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE PROPERTY VALUATION TOOL ("ESTIMATION EN 2 MIN") -->
+    <section id="estimation-section" class="py-16 sm:py-24 bg-navy-900 text-white relative overflow-hidden">
+        <!-- Decorative background accents -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Explanation & Benefits -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-600/20 border border-brand-500/30 text-brand-200 text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-brand-400"></i>
+                        Algorithme Prix Immobilier Maroc
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+                        Estimez la vraie valeur de votre bien en <span class="text-brand-400">2 minutes</span>.
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        Notre moteur analyse les prix réels au m² par quartier (Maârif, Hay Riad, Salé El Jadida, Guéliz, Malabata...) et les caractéristiques de votre bien pour vous donner une fourchette fiable et instantanée.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-brand-600/20 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="database" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Données réelles du marché marocain</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Actualisé chaque mois selon les ventes notariées et la demande acheteurs.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-brand-600/20 text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Éligible à l'Offre Express 10 jours</h4>
+                                <p class="text-xs text-slate-400 mt-0.5">Recevez une proposition d'achat ferme directement après votre estimation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Valuation Calculator Card -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-navy-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100">
+                        <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100">
+                            <div>
+                                <h3 class="text-xl font-extrabold text-navy-900">Simulateur d'Estimation Gratuite</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Modifiez les critères pour recalculer instantanément</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">100% Gratuit</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                            <!-- City -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Ville</label>
+                                <select id="estCity" onchange="updateEstQuartiers()" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-navy-900 focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                                    <option value="Casablanca">Casablanca</option>
+                                    <option value="Rabat">Rabat</option>
+                                    <option value="Salé">Salé</option>
+                                    <option value="Marrakech">Marrakech</option>
+                                    <option value="Tanger">Tanger</option>
+                                </select>
+                            </div>
+
+                            <!-- Quartier -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Quartier</label>
+                                <select id="estQuartier" onchange="calculateValuation()" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-navy-900 focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                                    <!-- Populated via JS -->
+                                </select>
+                            </div>
+
+                            <!-- Property Type -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Type de bien</label>
+                                <select id="estType" onchange="calculateValuation()" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-navy-900 focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                                    <option value="1.0">Appartement</option>
+                                    <option value="1.25">Villa / Maison</option>
+                                    <option value="1.15">Duplex / Penthouse</option>
+                                    <option value="1.10">Bureau / Local commercial</option>
+                                </select>
+                            </div>
+
+                            <!-- Condition -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">État général</label>
+                                <select id="estCondition" onchange="calculateValuation()" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-navy-900 focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                                    <option value="1.12">Neuf / Haut standing récent</option>
+                                    <option value="1.0" selected>Bon état / Rénové</option>
+                                    <option value="0.86">À rafraîchir / Travaux à prévoir</option>
+                                </select>
+                            </div>
+
+                            <!-- Surface Slider -->
+                            <div class="sm:col-span-2 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-xs font-bold text-slate-600 uppercase">Surface habitable</label>
+                                    <span id="estSurfaceLabel" class="text-base font-extrabold text-brand-600">110 m²</span>
+                                </div>
+                                <input type="range" id="estSurface" min="35" max="500" step="5" value="110" oninput="calculateValuation()">
+                                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                                    <span>35 m²</span>
+                                    <span>250 m²</span>
+                                    <span>500 m²</span>
+                                </div>
+                            </div>
+
+                            <!-- Extras Checkboxes -->
+                            <div class="sm:col-span-2 flex flex-wrap gap-3">
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs font-bold text-slate-700 hover:border-brand-600">
+                                    <input type="checkbox" id="estParking" checked onchange="calculateValuation()" class="accent-brand-600 w-4 h-4">
+                                    <span>Place de parking titrée</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs font-bold text-slate-700 hover:border-brand-600">
+                                    <input type="checkbox" id="estElevator" checked onchange="calculateValuation()" class="accent-brand-600 w-4 h-4">
+                                    <span>Ascenseur / Résidence fermée</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white cursor-pointer text-xs font-bold text-slate-700 hover:border-brand-600">
+                                    <input type="checkbox" id="estTerrace" onchange="calculateValuation()" class="accent-brand-600 w-4 h-4">
+                                    <span>Terrasse / Vue dégagée</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Valuation Result Box -->
+                        <div class="mt-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-brand-50 to-emerald-50/70 border border-brand-200">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Valeur nette vendeur estimée</span>
+                                    <div id="estMainPrice" class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">
+                                        1 680 000 MAD
+                                    </div>
+                                    <div id="estRangeText" class="text-xs font-semibold text-slate-600 mt-1">
+                                        Fourchette : 1 595 000 MAD – 1 765 000 MAD • Soit <span class="font-bold text-brand-700">15 270 MAD/m²</span>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-2 shrink-0">
+                                    <button onclick="openSellModal('sell')" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                                        Affiner avec un expert
+                                    </button>
+                                    <button onclick="openSellModal('express')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-navy-900 font-bold text-xs transition">
+                                        Demander Offre Express 10j
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE NEIGHBORHOOD PRICE MAP ("CARTE DES PRIX AU M²") -->
+    <section id="price-map" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <div class="inline-flex items-center gap-1.5 text-brand-600 font-bold text-xs uppercase tracking-wider mb-2">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                    Observatoire Immobilier Maroc 2026
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+                    Carte des Prix au m² par quartier
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-1">
+                    Comparez les prix moyens à l'achat et à la location dans les quartiers les plus demandés.
+                </p>
+            </div>
+
+            <!-- City Selector Tabs for Price Map -->
+            <div class="flex flex-wrap gap-2" id="priceMapCityTabs">
+                <button onclick="renderPriceMap('Casablanca')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition" data-pmcity="Casablanca">Casablanca</button>
+                <button onclick="renderPriceMap('Rabat')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition" data-pmcity="Rabat">Rabat</button>
+                <button onclick="renderPriceMap('Salé')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition" data-pmcity="Salé">Salé</button>
+                <button onclick="renderPriceMap('Marrakech')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition" data-pmcity="Marrakech">Marrakech</button>
+                <button onclick="renderPriceMap('Tanger')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition" data-pmcity="Tanger">Tanger</button>
+            </div>
+        </div>
+
+        <!-- Neighborhood Price Cards Grid -->
+        <div id="priceMapGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- INTERACTIVE MORTGAGE & MOROCCAN NOTARY FEE SIMULATOR -->
+    <section id="mortgage-simulator" class="py-16 sm:py-24 bg-slate-100/80 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+                    Financement & Frais d'acquisition Maroc
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-900">
+                    Simulateur de Crédit Immobilier & Frais de Notaire
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Calculez vos mensualités bancaires ainsi que les droits d'enregistrement, conservation foncière et honoraires de notaire au Maroc.
+                </p>
+            </div>
+
+            <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-soft border border-slate-200/90 p-6 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Sliders Left -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Property Price -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-bold text-navy-900">Prix du bien immobilier</label>
+                                <span id="simPriceVal" class="text-base font-extrabold text-brand-600 bg-brand-50 px-3 py-1 rounded-lg">1 500 000 MAD</span>
+                            </div>
+                            <input type="range" id="simPrice" min="300000" max="8000000" step="50000" value="1500000" oninput="calculateMortgage()">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>300 000 MAD</span>
+                                <span>8 000 000 MAD</span>
+                            </div>
+                        </div>
+
+                        <!-- Down Payment (Apport) -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-sm font-bold text-navy-900">Apport personnel (<span id="simApportPct">20</span>%)</label>
+                                <span id="simApportVal" class="text-sm font-extrabold text-navy-900">300 000 MAD</span>
+                            </div>
+                            <input type="range" id="simApport" min="0" max="80" step="5" value="20" oninput="calculateMortgage()">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>0% (Financement 100%)</span>
+                                <span>80%</span>
+                            </div>
+                        </div>
+
+                        <!-- Duration & Interest Rate -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-bold text-navy-900">Durée du crédit</label>
+                                    <span id="simYearsVal" class="text-sm font-extrabold text-brand-600">20 ans</span>
+                                </div>
+                                <input type="range" id="simYears" min="5" max="25" step="1" value="20" oninput="calculateMortgage()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-bold text-navy-900">Taux d'intérêt annuel</label>
+                                    <span id="simRateVal" class="text-sm font-extrabold text-brand-600">4.35 %</span>
+                                </div>
+                                <input type="range" id="simRate" min="3.5" max="6.5" step="0.05" value="4.35" oninput="calculateMortgage()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Summary Right -->
+                    <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-6 sm:p-7 space-y-5">
+                        <div class="border-b border-slate-700/80 pb-5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Mensualité estimée (assurance incl.)</span>
+                            <div id="simMonthlyResult" class="text-3xl sm:text-4xl font-extrabold text-brand-400 mt-1">
+                                7 710 MAD <span class="text-sm font-normal text-slate-300">/mois</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Montant emprunté :</span>
+                                <span id="simLoanAmount" class="font-bold">1 200 000 MAD</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Enregistrement + Conservation (5.5%) :</span>
+                                <span id="simRegFees" class="font-bold text-slate-200">82 500 MAD</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Honoraires Notaire + TVA (~1.2%) :</span>
+                                <span id="simNotaryFees" class="font-bold text-slate-200">18 000 MAD</span>
+                            </div>
+                            <div class="pt-3 border-t border-slate-700/80 flex justify-between text-base">
+                                <span class="font-bold text-white">Total frais annexes Maroc :</span>
+                                <span id="simTotalFees" class="font-extrabold text-amber-400">100 500 MAD</span>
+                            </div>
+                        </div>
+
+                        <button onclick="openSellModal('finance')" class="w-full py-3.5 px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition shadow-md">
+                            Obtenir un accord bancaire gratuit
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 text-slate-400 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-white">
+                            <i data-lucide="home" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-2xl font-extrabold text-white">Darek<span class="text-brand-500">Pro</span></span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        La première plateforme immobilière nouvelle génération au Maroc. Estimation précise, biens vérifiés et accompagnement personnalisé.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Casablanca</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Rabat • Salé</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Tanger</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Acheter & Louer</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#marketplace" onclick="setCityFilter('Casablanca')" class="hover:text-brand-400 transition">Appartements à Casablanca</a></li>
+                        <li><a href="#marketplace" onclick="setCityFilter('Rabat')" class="hover:text-brand-400 transition">Appartements & Villas à Rabat</a></li>
+                        <li><a href="#marketplace" onclick="setCityFilter('Salé')" class="hover:text-brand-400 transition">Immobilier neuf à Salé</a></li>
+                        <li><a href="#marketplace" onclick="setCityFilter('Marrakech')" class="hover:text-brand-400 transition">Biens à Marrakech</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Services Propriétaires</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#estimation-section" class="hover:text-brand-400 transition">Estimation immobilière gratuite</a></li>
+                        <li><button onclick="openSellModal('express')" class="hover:text-brand-400 transition">Vendre en 10 jours (Offre Express)</button></li>
+                        <li><button onclick="openSellModal('sell')" class="hover:text-brand-400 transition">Confier mon bien à un conseiller</button></li>
+                        <li><button onclick="openOfferModal()" class="hover:text-brand-400 transition">Proposer un bien (annonce)</button></li>
+                        <li><a href="#price-map" class="hover:text-brand-400 transition">Baromètre des prix au m²</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact & Réseau</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-500"></i> +212 5 22 00 00 00</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-brand-500"></i> contact@darekpro.ma</li>
+                        <li class="pt-2">
+                            <button onclick="openSellModal('advisor')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition">
+                                Rejoindre le réseau de conseillers
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+                <p>© 2026 DarekPro Maroc. Tous droits réservés.</p>
+                <div class="flex gap-6">
+                    <span>Mentions légales</span>
+                    <span>Confidentialité</span>
+                    <span>Conditions générales</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- PROPERTY DETAIL MODAL -->
+    <!-- ===================================================================== -->
+    <div id="propertyModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 relative animate-fadeIn">
+            
+            <!-- Close Button -->
+            <button onclick="closePropertyModal()" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-white/90 backdrop-blur border border-slate-200 text-navy-900 hover:bg-slate-100 flex items-center justify-center shadow-md">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="propertyModalContent" class="p-5 sm:p-8 clear-both">
+                <!-- Dynamically filled when user clicks a property -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PROPERTY OFFER SUBMISSION MODAL (arrives to us first, published manually) -->
+    <!-- ===================================================================== -->
+    <div id="offerModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"></div>
+
+    <!-- ===================================================================== -->
+    <!-- LEAD CAPTURE / SELL / ADVISOR / EXPRESS MODAL -->
+    <!-- ===================================================================== -->
+    <div id="leadModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeLeadModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="leadModalHeader" class="mb-6">
+                <span id="leadBadge" class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold mb-2">Accompagnement VIP</span>
+                <h3 id="leadTitle" class="text-2xl font-extrabold text-navy-900">Vendre votre bien avec DarekPro</h3>
+                <p id="leadDesc" class="text-sm text-slate-600 mt-1">Un conseiller dédié de votre quartier vous rappelle sous 30 minutes.</p>
+            </div>
+
+            <form id="leadForm" onsubmit="submitLeadForm(event)" class="space-y-4">
+                <input type="hidden" id="leadTypeInput" value="sell">
+                
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Nom complet *</label>
+                    <input type="text" id="leadName" required placeholder="Ex: Youssef Benali" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Téléphone (WhatsApp) *</label>
+                    <input type="tel" id="leadPhone" required placeholder="Ex: 06 61 23 45 67" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Ville</label>
+                        <select id="leadCity" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            <option value="Casablanca">Casablanca</option>
+                            <option value="Rabat">Rabat</option>
+                            <option value="Salé">Salé</option>
+                            <option value="Marrakech">Marrakech</option>
+                            <option value="Tanger">Tanger</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Projet</label>
+                        <select id="leadProject" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            <option value="Vente classique">Vente classique</option>
+                            <option value="Offre Express 10j">Offre Express 10j</option>
+                            <option value="Mise en location">Mise en location</option>
+                            <option value="Crédit immobilier">Crédit immobilier</option>
+                            <option value="Devenir conseiller">Devenir conseiller</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition mt-2">
+                    Envoyer ma demande gratuitement
+                </button>
+            </form>
+
+            <!-- Confirmation Message -->
+            <div id="leadSuccess" class="hidden text-center py-6 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h4 class="text-xl font-extrabold text-navy-900">Demande enregistrée avec succès !</h4>
+                <p class="text-sm text-slate-600">
+                    Merci ! Votre dossier a été transmis à notre équipe locale. Un conseiller vous contactera très rapidement sur WhatsApp ou par téléphone.
+                </p>
+                <button onclick="closeLeadModal()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white font-bold text-sm">
+                    Retourner sur le site
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold">
+        <i data-lucide="check-circle" class="w-5 h-5 text-brand-400"></i>
+        <span id="toastMessage">Action effectuée</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <!-- ===================================================================== -->
+    <script>
+        // 0. BACKEND CONFIG — كل الروابط هنا، بدلها غير هنا
+        const DAREK_CONFIG = {
+            submitLead: "https://base44.app/api/apps/6ae231e376f8435c23a48922/functions/darekProSubmitLead",
+            submitOffer: "https://base44.app/api/apps/6ae231e376f8435c23a48922/functions/darekProSubmitOffer",
+            listings: "https://base44.app/api/apps/6ae231e376f8435c23a48922/functions/darekProListings",
+            whatsapp: "212600000000" // ← بدل هاد الرقم برقم واتساب الحقيقي
+        };
+
+        // 1. REALISTIC MOROCCAN PROPERTIES DATABASE
+        const propertiesDB = [
+            {
+                id: 101,
+                mode: 'buy',
+                title: "Appartement moderne ensoleillé avec terrasse",
+                city: "Casablanca",
+                quartier: "Maârif",
+                type: "Appartement",
+                price: 1650000,
+                surface: 108,
+                rooms: 3,
+                bathrooms: 2,
+                floor: "4ème étage avec ascenseur",
+                advisor: "Salma Bennani",
+                verifiedDate: "Vérifié il y a 2 jours",
+                tag: "Coup de cœur",
+                images: [
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+                ],
+                features: ["Titre foncier vérifié", "Place au garage titrée", "Climatisation centralisée", "Orientation Sud-Ouest"],
+                description: "Superbe appartement traversant situé au cœur du Maârif à proximité immédiate du Twin Center. Aucun vis-à-vis, marbre au sol, cuisine équipée et place de parking au sous-sol."
+            },
+            {
+                id: 102,
+                mode: 'buy',
+                title: "Appartement haut standing vue parc",
+                city: "Casablanca",
+                quartier: "CFC",
+                type: "Appartement",
+                price: 2850000,
+                surface: 135,
+                rooms: 3,
+                bathrooms: 2,
+                floor: "6ème étage • Résidence fermée",
+                advisor: "Mehdi Tazi",
+                verifiedDate: "Vérifié hier",
+                tag: "Exclusivité",
+                images: [
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80"
+                ],
+                features: ["Domotique intégrée", "Sécurité 24/7", "2 Places parking", "Frais notaire réduits"],
+                description: "Au sein d'une résidence récente à Casa Finance City, appartement aux finitions premium avec large terrasse donnant sur le parc Anfa."
+            },
+            {
+                id: 103,
+                mode: 'buy',
+                title: "Villa contemporaine avec piscine & jardin",
+                city: "Rabat",
+                quartier: "Hay Riad",
+                type: "Villa",
+                price: 6400000,
+                surface: 420,
+                rooms: 5,
+                bathrooms: 4,
+                floor: "R+1 + Sous-sol aménagé",
+                advisor: "Karim El Idrissi",
+                verifiedDate: "Vérifié il y a 3 jours",
+                tag: "Prestige",
+                images: [
+                    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"
+                ],
+                features: ["Piscine chauffée", "Double salon marocain & européen", "Suite parentale dressing", "Chauffage central"],
+                description: "Magnifique villa isolée dans un secteur calme et sécurisé de Hay Riad. Belles hauteurs sous plafond, jardin arboré sans vis-à-vis."
+            },
+            {
+                id: 104,
+                mode: 'buy',
+                title: "Appartement familial spacieux proche tramway",
+                city: "Salé",
+                quartier: "Salé El Jadida",
+                type: "Appartement",
+                price: 890000,
+                surface: 96,
+                rooms: 3,
+                bathrooms: 2,
+                floor: "2ème étage",
+                advisor: "Nadia Chraibi",
+                verifiedDate: "Vérifié aujourd'hui",
+                tag: "Bon rapport qualité/prix",
+                images: [
+                    "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80"
+                ],
+                features: ["Proche Technopolis & Tram", "Résidence calme", "Balcon filant", "Titre foncier prêt"],
+                description: "Appartement très bien entretenu à Salé El Jadida, idéal pour famille ou investissement locatif à fort rendement."
+            },
+            {
+                id: 105,
+                mode: 'buy',
+                title: "Appartement rénové au cœur de l'Agdal",
+                city: "Rabat",
+                quartier: "Agdal",
+                type: "Appartement",
+                price: 1950000,
+                surface: 118,
+                rooms: 3,
+                bathrooms: 2,
+                floor: "3ème étage avec ascenseur",
+                advisor: "Karim El Idrissi",
+                verifiedDate: "Vérifié il y a 4 jours",
+                tag: "Rénové à neuf",
+                images: [
+                    "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+                ],
+                features: ["À 3 min de la gare Rabat-Agdal", "Parquet dans les chambres", "Cuisine américaine équipée", "Garage sous-sol"],
+                description: "Entièrement refait à neuf par un architecte d'intérieur, situé sur une rue calme perpendiculaire à l'avenue Fal Ould Oumeir."
+            },
+            {
+                id: 106,
+                mode: 'buy',
+                title: "Duplex lumineux avec terrasse panoramique",
+                city: "Marrakech",
+                quartier: "Guéliz",
+                type: "Appartement",
+                price: 2150000,
+                surface: 145,
+                rooms: 3,
+                bathrooms: 3,
+                floor: "Dernier étage",
+                advisor: "Yassine Mansouri",
+                verifiedDate: "Vérifié il y a 1 jour",
+                tag: "Terrasse 40m²",
+                images: [
+                    "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+                ],
+                features: ["Piscine sur le toit", "Idéal pied-à-terre ou Airbnb", "Climatisation réversible", "Parking titré"],
+                description: "Rare au centre de Guéliz, duplex moderne offrant une vue dégagée sur l'Atlas et une grande terrasse aménagée."
+            },
+            {
+                id: 107,
+                mode: 'buy',
+                title: "Appartement vue mer directe sur la baie",
+                city: "Tanger",
+                quartier: "Malabata",
+                type: "Appartement",
+                price: 2400000,
+                surface: 130,
+                rooms: 3,
+                bathrooms: 2,
+                floor: "5ème étage",
+                advisor: "Omar Alaoui",
+                verifiedDate: "Vérifié il y a 5 jours",
+                tag: "Vue Mer",
+                images: [
+                    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1600607687644-aac4c3eac7f4?auto=format&fit=crop&w=900&q=80"
+                ],
+                features: ["Front de mer Malabata", "À 5 min du TGV Al Boraq", "Résidence sécurisée", "Double vitrage phonique"],
+                description: "Profitez d'une vue imprenable sur le détroit de Gibraltar depuis le salon et la suite parentale."
+            },
+            {
+                id: 108,
+                mode: 'rent',
+                title: "Appartement meublé haut standing à louer",
+                city: "Casablanca",
+                quartier: "Bourgogne",
+                type: "Appartement",
+                price: 9500,
+                surface: 92,
+                rooms: 2,
+                bathrooms: 2,
+                floor: "4ème étage",
+                advisor: "Salma Bennani",
+                verifiedDate: "Disponible immédiatement",
+                tag: "Location meublée",
+                images: [
+                    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80"
+                ],
+                features: ["Meublé neuf", "Fibre optique incluse", "Proche Corniche", "Place de garage"],
+                description: "Appartement clé en main à deux pas de la Corniche d'Ain Diab et des commerces de Bourgogne."
+            },
+            {
+                id: 109,
+                mode: 'rent',
+                title: "Plateau de bureau moderne aménagé",
+                city: "Rabat",
+                quartier: "Hay Riad",
+                type: "Bureau",
+                price: 16000,
+                surface: 140,
+                rooms: 4,
+                bathrooms: 2,
+                floor: "2ème étage • Immeuble professionnel",
+                advisor: "Karim El Idrissi",
+                verifiedDate: "Disponible immédiatement",
+                tag: "Usage Pro",
+                images: [
+                    "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+                    "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80"
+                ],
+                features: ["Cloisonnement vitré", "Salle de réunion", "Câblage réseau", "2 places parking"],
+                description: "Plateau de bureau lumineux sur l'avenue Annakhil, parfait pour cabinet de conseil, startup ou société."
+            }
+        ];
+
+        // 2. NEIGHBORHOOD PRICE DATA (MAD / m²)
+        const marketPricesData = {
+            "Casablanca": [
+                { quartier: "Casa Finance City (CFC)", buySqm: 21500, rentSqm: 115, trend: "+6.4%", demand: 94 },
+                { quartier: "Maârif / Racine", buySqm: 16200, rentSqm: 95, trend: "+4.2%", demand: 91 },
+                { quartier: "Bourgogne / Ain Diab", buySqm: 17800, rentSqm: 105, trend: "+5.1%", demand: 88 },
+                { quartier: "Gauthier / Palmier", buySqm: 16900, rentSqm: 98, trend: "+3.8%", demand: 86 },
+                { quartier: "Sidi Maârouf / Californie", buySqm: 13400, rentSqm: 75, trend: "+4.9%", demand: 84 },
+                { quartier: "Ain Sebaâ / Belvédère", buySqm: 10800, rentSqm: 62, trend: "+3.1%", demand: 79 }
+            ],
+            "Rabat": [
+                { quartier: "Hay Riad", buySqm: 18500, rentSqm: 102, trend: "+5.8%", demand: 93 },
+                { quartier: "Agdal", buySqm: 17200, rentSqm: 96, trend: "+4.5%", demand: 92 },
+                { quartier: "Souissi / Ambassadeurs", buySqm: 20500, rentSqm: 110, trend: "+4.0%", demand: 85 },
+                { quartier: "Hassan / Centre-ville", buySqm: 14800, rentSqm: 82, trend: "+3.2%", demand: 81 }
+            ],
+            "Salé": [
+                { quartier: "Marina Bouregreg", buySqm: 16500, rentSqm: 90, trend: "+6.1%", demand: 89 },
+                { quartier: "Salé El Jadida", buySqm: 9400, rentSqm: 54, trend: "+5.4%", demand: 87 },
+                { quartier: "Bettana / Hay Salam", buySqm: 8900, rentSqm: 50, trend: "+3.5%", demand: 82 }
+            ],
+            "Marrakech": [
+                { quartier: "Hivernage", buySqm: 19200, rentSqm: 112, trend: "+7.2%", demand: 95 },
+                { quartier: "Guéliz", buySqm: 15800, rentSqm: 92, trend: "+6.5%", demand: 93 },
+                { quartier: "Route de l'Ourika / Palmeraie", buySqm: 14500, rentSqm: 85, trend: "+5.0%", demand: 84 }
+            ],
+            "Tanger": [
+                { quartier: "Malabata / Corniche", buySqm: 17900, rentSqm: 98, trend: "+6.8%", demand: 92 },
+                { quartier: "Iberia / Centre", buySqm: 14200, rentSqm: 78, trend: "+4.7%", demand: 86 },
+                { quartier: "Boukhalef / Mesnana", buySqm: 8600, rentSqm: 48, trend: "+4.1%", demand: 80 }
+            ]
+        };
+
+        // 3. STATE MANAGEMENT
+        let currentLang = 'fr';
+        let activeTransactionMode = 'buy'; // 'buy' | 'rent'
+        let activeCity = 'all';
+        let activeType = 'all';
+        let maxBudget = 999999999;
+        let showFavoritesOnly = false;
+        let favorites = JSON.parse(localStorage.getItem('darekpro_favs') || '[]');
+
+        // Helper: Format MAD currency
+        function formatMAD(num) {
+            return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " MAD";
+        }
+
+        // 4. HERO TABS & SEARCH LOGIC
+        function setSearchTab(tab) {
+            document.querySelectorAll('.search-tab').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            }
+
+            const panelListings = document.getElementById('search-panel-listings');
+            const panelEstimate = document.getElementById('search-panel-estimate');
+            const panelExpress = document.getElementById('search-panel-express');
+
+            panelListings.classList.add('hidden');
+            panelEstimate.classList.add('hidden');
+            panelExpress.classList.add('hidden');
+
+            if (tab === 'buy' || tab === 'rent') {
+                panelListings.classList.remove('hidden');
+                setTransactionFilter(tab);
+            } else if (tab === 'estimate') {
+                panelEstimate.classList.remove('hidden');
+            } else if (tab === 'express') {
+                panelExpress.classList.remove('hidden');
+            }
+        }
+
+        function updateBudgetLabel() {
+            const val = parseInt(document.getElementById('searchBudget').value);
+            const label = document.getElementById('budgetDisplay');
+            label.textContent = val >= 999999999 ? "Illimité" : formatMAD(val);
+        }
+
+        function executeHeroSearch() {
+            const loc = document.getElementById('searchLocation').value;
+            const type = document.getElementById('searchType').value;
+            const budget = parseInt(document.getElementById('searchBudget').value);
+
+            activeCity = loc;
+            activeType = type;
+            maxBudget = budget;
+            showFavoritesOnly = false;
+
+            updateCityPillsUI();
+            renderProperties();
+
+            document.getElementById('marketplace').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 5. MARKETPLACE FILTERING & RENDERING
+        function setTransactionFilter(mode) {
+            activeTransactionMode = mode;
+            const buyBtn = document.getElementById('filter-mode-buy');
+            const rentBtn = document.getElementById('filter-mode-rent');
+
+            if (mode === 'buy') {
+                buyBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-navy-900 shadow-sm transition";
+                rentBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition";
+            } else {
+                rentBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white text-navy-900 shadow-sm transition";
+                buyBtn.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 transition";
+            }
+            renderProperties();
+        }
+
+        function setCityFilter(city) {
+            activeCity = city;
+            showFavoritesOnly = false;
+            updateCityPillsUI();
+            renderProperties();
+        }
+
+        function updateCityPillsUI() {
+            document.querySelectorAll('.city-pill').forEach(pill => {
+                if (pill.dataset.city === activeCity) {
+                    pill.className = "city-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy-900 text-white whitespace-nowrap transition";
+                } else {
+                    pill.className = "city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition";
+                }
+            });
+
+            const resetBtn = document.getElementById('resetFiltersBtn');
+            if (activeCity !== 'all' || activeType !== 'all' || maxBudget < 999999999 || showFavoritesOnly) {
+                resetBtn.classList.remove('hidden');
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+        }
+
+        function resetFilters() {
+            activeCity = 'all';
+            activeType = 'all';
+            maxBudget = 999999999;
+            showFavoritesOnly = false;
+            document.getElementById('searchLocation').value = 'all';
+            document.getElementById('searchType').value = 'all';
+            document.getElementById('searchBudget').value = '999999999';
+            updateBudgetLabel();
+            updateCityPillsUI();
+            renderProperties();
+        }
+
+        function toggleFavorite(event, id) {
+            event.stopPropagation();
+            const idx = favorites.indexOf(id);
+            if (idx === -1) {
+                favorites.push(id);
+                showToast("Bien ajouté à vos favoris ❤️");
+            } else {
+                favorites.splice(idx, 1);
+                showToast("Bien retiré des favoris");
+            }
+            localStorage.setItem('darekpro_favs', JSON.stringify(favorites));
+            updateFavBadge();
+            renderProperties();
+        }
+
+        function updateFavBadge() {
+            const badge = document.getElementById('favCountBadge');
+            if (favorites.length > 0) {
+                badge.textContent = favorites.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function toggleFavoritesFilter() {
+            showFavoritesOnly = !showFavoritesOnly;
+            updateCityPillsUI();
+            renderProperties();
+            document.getElementById('marketplace').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderProperties() {
+            const grid = document.getElementById('propertiesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countText = document.getElementById('resultsCountText');
+            const favNotice = document.getElementById('favFilterNotice');
+            const sortVal = document.getElementById('sortSelect').value;
+
+            favNotice.classList.toggle('hidden', !showFavoritesOnly);
+
+            let filtered = propertiesDB.filter(item => {
+                if (showFavoritesOnly) {
+                    return favorites.includes(item.id);
+                }
+                if (item.mode !== activeTransactionMode) return false;
+                if (activeCity !== 'all') {
+                    const matchCity = item.city.toLowerCase().includes(activeCity.toLowerCase()) ||
+                                      item.quartier.toLowerCase().includes(activeCity.toLowerCase());
+                    if (!matchCity) return false;
+                }
+                if (activeType !== 'all' && item.type !== activeType) return false;
+                if (item.mode === 'buy' && item.price > maxBudget) return false;
+                return true;
+            });
+
+            // Sorting
+            if (sortVal === 'price_asc') filtered.sort((a, b) => a.price - b.price);
+            if (sortVal === 'price_desc') filtered.sort((a, b) => b.price - a.price);
+            if (sortVal === 'surface_desc') filtered.sort((a, b) => b.surface - a.surface);
+
+            countText.textContent = `Affichage de ${filtered.length} bien${filtered.length > 1 ? 's' : ''} vérifié${filtered.length > 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(prop => {
+                const isFav = favorites.includes(prop.id);
+                const priceSqm = Math.round(prop.price / prop.surface);
+                const priceDisplay = prop.mode === 'buy' ? formatMAD(prop.price) : `${formatMAD(prop.price)} /mois`;
+                const subPrice = prop.mode === 'buy' ? `${priceSqm.toLocaleString('fr-FR')} MAD/m²` : `Charges syndic incluses`;
+
+                return `
+                <article onclick="openPropertyModal(${prop.id})" class="group bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+                    <!-- Image Container -->
+                    <div class="relative h-60 overflow-hidden bg-slate-100">
+                        <img src="${prop.images[0]}" alt="${prop.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x500/0F172A/FFFFFF?text=DarekPro+Maroc'">
+                        
+                        <!-- Top Badges -->
+                        <div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-navy-900/85 backdrop-blur text-white text-[11px] font-bold">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-400"></i> Vérifié
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-brand-600 text-white text-[11px] font-bold">
+                                ${prop.tag}
+                            </span>
+                        </div>
+
+                        <!-- Favorite Heart Button -->
+                        <button onclick="toggleFavorite(event, ${prop.id})" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 backdrop-blur flex items-center justify-center shadow-sm hover:scale-110 transition">
+                            <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'text-slate-700'}"></i>
+                        </button>
+
+                        <!-- Location Bottom Pill -->
+                        <div class="absolute bottom-3 left-3.5 px-3 py-1 rounded-xl bg-white/95 backdrop-blur text-xs font-extrabold text-navy-900 flex items-center gap-1 shadow-sm">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-600"></i>
+                            ${prop.city} • ${prop.quartier}
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-2 mb-1">
+                                <span class="text-xl font-extrabold text-navy-900">${priceDisplay}</span>
+                                <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-md">${subPrice}</span>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-base line-clamp-1 group-hover:text-brand-600 transition mt-1">
+                                ${prop.title}
+                            </h3>
+                        </div>
+
+                        <!-- Specs Row -->
+                        <div class="grid grid-cols-3 gap-2 py-3.5 my-3.5 border-y border-slate-100 text-xs font-bold text-slate-600">
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="maximize-2" class="w-4 h-4 text-slate-400"></i>
+                                <span>${prop.surface} m²</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="bed-double" class="w-4 h-4 text-slate-400"></i>
+                                <span>${prop.rooms} pièces</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="bath" class="w-4 h-4 text-slate-400"></i>
+                                <span>${prop.bathrooms} SDB</span>
+                            </div>
+                        </div>
+
+                        <!-- Footer Advisor & CTA -->
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-400 font-medium">${prop.verifiedDate}</span>
+                            <span class="font-extrabold text-brand-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">
+                                Voir détails <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 6. PROPERTY DETAIL MODAL
+        function openPropertyModal(id) {
+            const prop = propertiesDB.find(p => p.id === id);
+            if (!prop) return;
+
+            const modal = document.getElementById('propertyModal');
+            const content = document.getElementById('propertyModalContent');
+            const priceSqm = Math.round(prop.price / prop.surface);
+            const estMonthly = prop.mode === 'buy' ? Math.round((prop.price * 0.8 * (0.0435 / 12)) / (1 - Math.pow(1 + (0.0435 / 12), -240))) : prop.price;
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left Images & Details -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="rounded-2xl overflow-hidden h-64 sm:h-80 bg-slate-100 relative">
+                            <img id="modalMainImg" src="${prop.images[0]}" class="w-full h-full object-cover">
+                            <span class="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-navy-900/85 text-white text-xs font-bold flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-brand-400"></i> Dossier juridique & titre foncier vérifiés
+                            </span>
+                        </div>
+
+                        <!-- Thumbnails -->
+                        <div class="flex gap-3">
+                            ${prop.images.map((img, idx) => `
+                                <button onclick="document.getElementById('modalMainImg').src='${img}'" class="w-20 h-16 rounded-xl overflow-hidden border-2 ${idx === 0 ? 'border-brand-600' : 'border-transparent'} hover:border-brand-600 transition">
+                                    <img src="${img}" class="w-full h-full object-cover">
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <div>
+                            <div class="flex items-center gap-2 text-xs font-bold text-brand-600 uppercase tracking-wider mb-1">
+                                <span>${prop.type}</span> • <span>${prop.city} (${prop.quartier})</span>
+                            </div>
+                            <h2 class="text-2xl font-extrabold text-navy-900">${prop.title}</h2>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">${prop.description}</p>
+                        </div>
+
+                        <!-- Key Specs Badges -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-[11px] text-slate-400 font-bold block">Surface</span>
+                                <span class="text-sm font-extrabold text-navy-900">${prop.surface} m²</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-[11px] text-slate-400 font-bold block">Chambres / Pièces</span>
+                                <span class="text-sm font-extrabold text-navy-900">${prop.rooms} pièces</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-[11px] text-slate-400 font-bold block">Salles de bain</span>
+                                <span class="text-sm font-extrabold text-navy-900">${prop.bathrooms} SDB</span>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                                <span class="text-[11px] text-slate-400 font-bold block">Étage</span>
+                                <span class="text-xs font-extrabold text-navy-900">${prop.floor}</span>
+                            </div>
+                        </div>
+
+                        <!-- Features Checklist -->
+                        <div>
+                            <h4 class="text-sm font-extrabold text-navy-900 mb-2.5">Points forts vérifiés sur place :</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${prop.features.map(f => `
+                                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-brand-50/60 px-3 py-2 rounded-xl border border-brand-100">
+                                        <i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                                        <span>${f}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Price, Mortgage & Visit Booking Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 space-y-5 sticky top-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase text-slate-400">Prix affiché</span>
+                                <div class="text-3xl font-extrabold text-navy-900 mt-0.5">
+                                    ${prop.mode === 'buy' ? formatMAD(prop.price) : formatMAD(prop.price) + ' /mois'}
+                                </div>
+                                ${prop.mode === 'buy' ? `
+                                    <div class="text-xs font-bold text-brand-600 mt-1">
+                                        Soit ${priceSqm.toLocaleString('fr-FR')} MAD/m² • Mensualité estimée : ~${formatMAD(estMonthly)}/mois
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- Advisor Profile -->
+                            <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/80">
+                                <div class="w-11 h-11 rounded-full bg-brand-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0">
+                                    ${prop.advisor.split(' ').map(n => n[0]).join('')}
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-brand-600">Conseiller DarekPro référent</div>
+                                    <div class="text-sm font-extrabold text-navy-900">${prop.advisor}</div>
+                                    <div class="text-[11px] text-slate-500">Expert secteur ${prop.quartier}</div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Visit Request Form -->
+                            <form onsubmit="bookPropertyVisit(event, '${prop.title}')" class="space-y-3">
+                                <h4 class="text-sm font-extrabold text-navy-900">Planifier une visite gratuite</h4>
+                                <input type="text" required placeholder="Votre nom complet" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                                <input type="tel" required placeholder="Votre numéro WhatsApp (06...)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                                    Demander une visite sur place
+                                </button>
+                            </form>
+
+                            <a href="https://wa.me/${DAREK_CONFIG.whatsapp}?text=Bonjour%20DarekPro,%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20bien%20%23${prop.id}" target="_blank" class="w-full py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                                Discuter directement sur WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closePropertyModal() {
+            document.getElementById('propertyModal').classList.add('hidden');
+        }
+
+        async function bookPropertyVisit(e, title) {
+            e.preventDefault();
+            const form = e.target;
+            const nameEl = form.querySelector('input[type="text"]');
+            const phoneEl = form.querySelector('input[type="tel"]');
+            const btn = form.querySelector('button[type="submit"]');
+            const originalLabel = btn ? btn.innerHTML : '';
+
+            const payload = {
+                kind: 'visit',
+                name: (nameEl ? nameEl.value : '').trim(),
+                phone: (phoneEl ? phoneEl.value : '').trim(),
+                property_title: title,
+                message: currentLang === 'ar' ? 'طلب زيارة من الموقع' : 'Demande de visite depuis le site',
+                lang: currentLang
+            };
+
+            if (btn) { btn.disabled = true; btn.textContent = currentLang === 'ar' ? 'جاري الإرسال...' : 'Envoi...'; }
+
+            let ok = false;
+            try {
+                const res = await fetch(DAREK_CONFIG.submitLead, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                ok = res.ok;
+            } catch (err) { ok = false; }
+
+            if (btn) { btn.disabled = false; btn.innerHTML = originalLabel; }
+
+            if (!ok) {
+                showToast(currentLang === 'ar' ? "ما قدرناش نرسلو طلب الزيارة. عاود المحاولة." : "Demande de visite non envoyée. Réessayez.");
+                return;
+            }
+
+            closePropertyModal();
+            showToast(currentLang === 'ar' ? "توصلنا بطلب الزيارة، غادي نعيطو ليك قريباً." : "Demande de visite reçue, on vous rappelle vite.");
+        }
+
+        // 7. PROPERTY VALUATION ENGINE
+        function updateEstQuartiers() {
+            const city = document.getElementById('estCity').value;
+            const qSelect = document.getElementById('estQuartier');
+            const list = marketPricesData[city] || [];
+
+            qSelect.innerHTML = list.map(q => `<option value="${q.buySqm}">${q.quartier}</option>`).join('');
+            calculateValuation();
+        }
+
+        function calculateValuation() {
+            const baseSqm = parseFloat(document.getElementById('estQuartier').value) || 15000;
+            const typeMult = parseFloat(document.getElementById('estType').value) || 1.0;
+            const condMult = parseFloat(document.getElementById('estCondition').value) || 1.0;
+            const surface = parseInt(document.getElementById('estSurface').value) || 100;
+
+            document.getElementById('estSurfaceLabel').textContent = `${surface} m²`;
+
+            let bonus = 1.0;
+            if (document.getElementById('estParking').checked) bonus += 0.04;
+            if (document.getElementById('estElevator').checked) bonus += 0.03;
+            if (document.getElementById('estTerrace').checked) bonus += 0.05;
+
+            const estimatedTotal = baseSqm * typeMult * condMult * bonus * surface;
+            const lowRange = estimatedTotal * 0.95;
+            const highRange = estimatedTotal * 1.05;
+            const finalSqm = Math.round(estimatedTotal / surface);
+
+            document.getElementById('estMainPrice').textContent = formatMAD(estimatedTotal);
+            document.getElementById('estRangeText').innerHTML = `
+                Fourchette : ${formatMAD(lowRange)} – ${formatMAD(highRange)} • Soit <span class="font-bold text-brand-700">${finalSqm.toLocaleString('fr-FR')} MAD/m²</span>
+            `;
+        }
+
+        // 8. NEIGHBORHOOD PRICE MAP RENDERER
+        function renderPriceMap(city) {
+            document.querySelectorAll('.pm-tab').forEach(btn => {
+                if (btn.dataset.pmcity === city) {
+                    btn.className = "pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition";
+                } else {
+                    btn.className = "pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition";
+                }
+            });
+
+            const grid = document.getElementById('priceMapGrid');
+            const items = marketPricesData[city] || [];
+
+            grid.innerHTML = items.map(item => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:border-brand-500 transition">
+                    <div class="flex items-start justify-between gap-2 mb-4">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase">${city}</span>
+                            <h3 class="text-lg font-extrabold text-navy-900">${item.quartier}</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold">
+                            ${item.trend} / an
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 py-3.5 px-4 rounded-xl bg-slate-50 mb-4">
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 block">Prix moyen Achat</span>
+                            <span class="text-base font-extrabold text-navy-900">${item.buySqm.toLocaleString('fr-FR')} <span class="text-xs font-semibold">MAD/m²</span></span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 block">Loyer moyen</span>
+                            <span class="text-base font-extrabold text-brand-600">${item.rentSqm} <span class="text-xs font-semibold">MAD/m²</span></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1.5">
+                            <span class="text-slate-500">Tension & demande acheteurs</span>
+                            <span class="text-navy-900">${item.demand}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand-600 rounded-full" style="width: ${item.demand}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 9. MORTGAGE & NOTARY FEE SIMULATOR
+        function calculateMortgage() {
+            const price = parseFloat(document.getElementById('simPrice').value);
+            const apportPct = parseFloat(document.getElementById('simApport').value);
+            const years = parseInt(document.getElementById('simYears').value);
+            const annualRate = parseFloat(document.getElementById('simRate').value);
+
+            const apportAmount = price * (apportPct / 100);
+            const loanAmount = Math.max(0, price - apportAmount);
+
+            document.getElementById('simPriceVal').textContent = formatMAD(price);
+            document.getElementById('simApportPct').textContent = apportPct;
+            document.getElementById('simApportVal').textContent = formatMAD(apportAmount);
+            document.getElementById('simYearsVal').textContent = `${years} ans`;
+            document.getElementById('simRateVal').textContent = `${annualRate.toFixed(2)} %`;
+
+            // Monthly payment calculation (including ~0.35% insurance)
+            const monthlyRate = (annualRate / 100) / 12;
+            const totalMonths = years * 12;
+            let monthlyPayment = 0;
+
+            if (loanAmount > 0) {
+                monthlyPayment = (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -totalMonths));
+                monthlyPayment += (loanAmount * 0.0035) / 12; // Assurance décès-invalidité
+            }
+
+            // Moroccan closing fees (4% Enregistrement + 1.5% Conservation Foncière + ~1.2% Notaire & timbres)
+            const regAndConservation = price * 0.055;
+            const notaryFees = price * 0.012;
+            const totalFees = regAndConservation + notaryFees;
+
+            document.getElementById('simMonthlyResult').innerHTML = `${formatMAD(monthlyPayment)} <span class="text-sm font-normal text-slate-300">/mois</span>`;
+            document.getElementById('simLoanAmount').textContent = formatMAD(loanAmount);
+            document.getElementById('simRegFees').textContent = formatMAD(regAndConservation);
+            document.getElementById('simNotaryFees').textContent = formatMAD(notaryFees);
+            document.getElementById('simTotalFees').textContent = formatMAD(totalFees);
+        }
+
+        // 10. LEAD CAPTURE MODAL LOGIC
+        function openSellModal(type) {
+            const modal = document.getElementById('leadModal');
+            const form = document.getElementById('leadForm');
+            const success = document.getElementById('leadSuccess');
+            const title = document.getElementById('leadTitle');
+            const desc = document.getElementById('leadDesc');
+            const badge = document.getElementById('leadBadge');
+            const projSelect = document.getElementById('leadProject');
+
+            form.classList.remove('hidden');
+            success.classList.add('hidden');
+            document.getElementById('leadTypeInput').value = type;
+
+            if (type === 'express') {
+                badge.textContent = "Offre Express 10 Jours";
+                title.textContent = "Vendez votre bien en 10 jours cash";
+                desc.textContent = "Recevez une offre ferme sous 48h après visite de notre expert, sans commission d'agence.";
+                projSelect.value = "Offre Express 10j";
+            } else if (type === 'advisor') {
+                badge.textContent = "Recrutement Réseau Maroc";
+                title.textContent = "Devenez Conseiller Immobilier Indépendant";
+                desc.textContent = "Rejoignez DarekPro, bénéficiez de nos outils digitaux et percevez jusqu'à 70% des honoraires.";
+                projSelect.value = "Devenir conseiller";
+            } else if (type === 'finance') {
+                badge.textContent = "Courtage Crédit Maroc";
+                title.textContent = "Obtenez le meilleur taux bancaire";
+                desc.textContent = "Nous négocions gratuitement votre crédit immobilier auprès de toutes les banques marocaines.";
+                projSelect.value = "Crédit immobilier";
+            } else {
+                badge.textContent = "Accompagnement Vendeur";
+                title.textContent = "Confiez la vente de votre bien";
+                desc.textContent = "Shooting photo HD, diffusion massive, filtrage des acheteurs et suivi chez le notaire.";
+                projSelect.value = "Vente classique";
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeLeadModal() {
+            document.getElementById('leadModal').classList.add('hidden');
+        }
+
+        async function submitLeadForm(e) {
+            e.preventDefault();
+            const form = document.getElementById('leadForm');
+            const btn = form.querySelector('button[type="submit"]');
+            const lead = {
+                kind: document.getElementById('leadTypeInput').value || 'sell',
+                name: document.getElementById('leadName').value.trim(),
+                phone: document.getElementById('leadPhone').value.trim(),
+                city: document.getElementById('leadCity').value,
+                project: document.getElementById('leadProject').value,
+                lang: currentLang
+            };
+
+            const originalLabel = btn ? btn.innerHTML : '';
+            if (btn) { btn.disabled = true; btn.textContent = currentLang === 'ar' ? 'جاري الإرسال...' : 'Envoi en cours...'; }
+
+            let ok = false;
+            try {
+                const res = await fetch(DAREK_CONFIG.submitLead, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(lead)
+                });
+                ok = res.ok;
+            } catch (err) { ok = false; }
+
+            if (btn) { btn.disabled = false; btn.innerHTML = originalLabel; }
+
+            if (!ok) {
+                showToast(currentLang === 'ar' ? "ما قدرناش نرسلو الطلب. عاود المحاولة أو تواصل معنا فواتساب." : "Envoi impossible. Réessayez ou contactez-nous sur WhatsApp.");
+                return;
+            }
+
+            // نسخة احتياطية فالهاتف فقط (المصدر الحقيقي هو السيرفر)
+            try {
+                const existingLeads = JSON.parse(localStorage.getItem('darekpro_leads') || '[]');
+                existingLeads.push({ ...lead, date: new Date().toISOString() });
+                localStorage.setItem('darekpro_leads', JSON.stringify(existingLeads));
+            } catch (err) {}
+
+            form.classList.add('hidden');
+            document.getElementById('leadSuccess').classList.remove('hidden');
+            showToast(currentLang === 'ar' ? "توصلنا بطلبك بنجاح!" : "Demande envoyée avec succès !");
+        }
+
+        // 10b. PROPERTY OFFER SUBMISSION — العرض كيوصل لينا الأول ومن بعد كننشروه
+        const OFFER_LABELS = {
+            fr: {
+                badge: "Dépôt d'annonce",
+                title: "Proposer votre bien à DarekPro",
+                desc: "Votre annonce nous arrive d'abord en privé. Un conseiller vous rappelle, puis c'est notre équipe qui la publie sur le site.",
+                name: "Nom complet *", phone: "Téléphone (WhatsApp) *", city: "Ville *", quartier: "Quartier",
+                type: "Type de bien", txn: "Transaction", buy: "Vente", rent: "Location",
+                price: "Prix souhaité (MAD)", surface: "Surface (m²)", rooms: "Nombre de pièces",
+                about: "Description / points forts", photos: "Liens des photos (optionnel)",
+                photosPh: "1 à 3 liens d'images séparés par une virgule",
+                submit: "Envoyer mon bien", sending: "Envoi...", ok: "Bien reçu !",
+                okDesc: "Votre bien est arrivé chez notre équipe. On vous contacte sur WhatsApp et, si tout est bon, on le publie nous-mêmes sur le site.",
+                back: "Fermer",
+                err: "Envoi impossible. Réessayez ou écrivez-nous sur WhatsApp."
+            },
+            ar: {
+                badge: "إيداع عرض",
+                title: "عرض عقارك على DarekPro",
+                desc: "العرض كيوصل لينا الأول بشكل خاص. مستشار كيتواصل معاك، ومن بعد حنا اللي كننشروه فالموقع.",
+                name: "الاسم الكامل *", phone: "الهاتف (واتساب) *", city: "المدينة *", quartier: "الحي",
+                type: "نوع العقار", txn: "العملية", buy: "بيع", rent: "كراء",
+                price: "الثمن المطلوب (د.م)", surface: "المساحة (م²)", rooms: "عدد الغرف",
+                about: "الوصف / المزايا", photos: "روابط الصور (اختياري)",
+                photosPh: "من 1 لـ3 روابط صور مفصولة بفاصلة",
+                submit: "صيفط العرض ديالي", sending: "جاري الإرسال...", ok: "توصلنا بالعرض!",
+                okDesc: "العرض ديالك وصل عند الفريق ديالنا. غادي نتواصلو معاك فواتساب، وإلا كان كلشي مزيان حنا اللي غاننشروه فالموقع.",
+                back: "سد",
+                err: "ما قدرناش نرسلو العرض. عاود المحاولة أو كتب لينا فواتساب."
+            }
+        };
+
+        function offerOptions(list) {
+            return list.map(v => `<option value="${v}">${v}</option>`).join('');
+        }
+
+        function openOfferModal() {
+            const L = OFFER_LABELS[currentLang] || OFFER_LABELS.fr;
+            const isAr = currentLang === 'ar';
+            const types = isAr
+                ? ["شقة", "فيلا", "دار", "أرض", "محل تجاري", "مكتب", "ضيعة"]
+                : ["Appartement", "Villa", "Maison", "Terrain", "Local commercial", "Bureau", "Ferme"];
+            const cities = isAr
+                ? ["الدار البيضاء", "الرباط", "سلا", "مراكش", "طنجة", "أكادير", "فاس", "مدينة أخرى"]
+                : ["Casablanca", "Rabat", "Salé", "Marrakech", "Tanger", "Agadir", "Fès", "Autre ville"];
+            const inputCls = "w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-brand-600 focus:outline-none";
+            const labelCls = "block text-xs font-bold text-slate-600 uppercase mb-1";
+
+            const modal = document.getElementById('offerModal');
+            modal.innerHTML = `
+                <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative my-6">
+                    <button onclick="closeOfferModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+
+                    <div id="offerFormWrap">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold mb-2">${L.badge}</span>
+                        <h3 class="text-2xl font-extrabold text-navy-900">${L.title}</h3>
+                        <p class="text-sm text-slate-600 mt-1 mb-5">${L.desc}</p>
+
+                        <form id="offerForm" onsubmit="submitOfferForm(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="${labelCls}">${L.name}</label>
+                                    <input id="offerName" type="text" required placeholder="Ex: Youssef Benali" class="${inputCls}">
+                                </div>
+                                <div>
+                                    <label class="${labelCls}">${L.phone}</label>
+                                    <input id="offerPhone" type="tel" required placeholder="06 61 23 45 67" class="${inputCls}">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="${labelCls}">${L.city}</label>
+                                    <select id="offerCity" class="${inputCls}">${offerOptions(cities)}</select>
+                                </div>
+                                <div>
+                                    <label class="${labelCls}">${L.quartier}</label>
+                                    <input id="offerQuartier" type="text" placeholder="Ex: Maârif" class="${inputCls}">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="${labelCls}">${L.type}</label>
+                                    <select id="offerType" class="${inputCls}">${offerOptions(types)}</select>
+                                </div>
+                                <div>
+                                    <label class="${labelCls}">${L.txn}</label>
+                                    <select id="offerTxn" class="${inputCls}">
+                                        <option value="buy">${L.buy}</option>
+                                        <option value="rent">${L.rent}</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <label class="${labelCls}">${L.price}</label>
+                                    <input id="offerPrice" type="number" min="0" placeholder="1200000" class="${inputCls}">
+                                </div>
+                                <div>
+                                    <label class="${labelCls}">${L.surface}</label>
+                                    <input id="offerSurface" type="number" min="0" placeholder="95" class="${inputCls}">
+                                </div>
+                                <div>
+                                    <label class="${labelCls}">${L.rooms}</label>
+                                    <input id="offerRooms" type="number" min="0" placeholder="3" class="${inputCls}">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="${labelCls}">${L.about}</label>
+                                <textarea id="offerDesc" rows="3" class="${inputCls}" placeholder="Ex: 3ème étage, ascenseur, parking, proche tramway..."></textarea>
+                            </div>
+
+                            <div>
+                                <label class="${labelCls}">${L.photos}</label>
+                                <input id="offerPhotos" type="text" placeholder="${L.photosPh}" class="${inputCls}">
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition mt-2">
+                                ${L.submit}
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="offerSuccess" class="hidden text-center py-8 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                        </div>
+                        <h4 class="text-xl font-extrabold text-navy-900">${L.ok}</h4>
+                        <p class="text-sm text-slate-600">${L.okDesc}</p>
+                        <button onclick="closeOfferModal()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-white font-bold text-sm">${L.back}</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeOfferModal() {
+            document.getElementById('offerModal').classList.add('hidden');
+            document.getElementById('offerModal').innerHTML = '';
+        }
+
+        async function submitOfferForm(e) {
+            e.preventDefault();
+            const L = OFFER_LABELS[currentLang] || OFFER_LABELS.fr;
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalLabel = btn ? btn.innerHTML : '';
+
+            const payload = {
+                name: document.getElementById('offerName').value.trim(),
+                phone: document.getElementById('offerPhone').value.trim(),
+                city: document.getElementById('offerCity').value,
+                quartier: document.getElementById('offerQuartier').value.trim(),
+                property_type: document.getElementById('offerType').value,
+                transaction_type: document.getElementById('offerTxn').value,
+                price_mad: document.getElementById('offerPrice').value,
+                surface: document.getElementById('offerSurface').value,
+                rooms: document.getElementById('offerRooms').value,
+                description: document.getElementById('offerDesc').value.trim(),
+                photo_urls: document.getElementById('offerPhotos').value.trim()
+            };
+
+            if (btn) { btn.disabled = true; btn.textContent = L.sending; }
+
+            let ok = false;
+            try {
+                const res = await fetch(DAREK_CONFIG.submitOffer, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                ok = res.ok;
+            } catch (err) { ok = false; }
+
+            if (btn) { btn.disabled = false; btn.innerHTML = originalLabel; }
+
+            if (!ok) { showToast(L.err); return; }
+
+            document.getElementById('offerFormWrap').classList.add('hidden');
+            document.getElementById('offerSuccess').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // 10c. LOAD PUBLISHED LISTINGS FROM THE BACKEND (CMS)
+        async function loadRemoteListings() {
+            try {
+                const res = await fetch(DAREK_CONFIG.listings, { headers: { Accept: 'application/json' } });
+                if (!res.ok) return;
+                const data = await res.json();
+                const remote = Array.isArray(data.listings) ? data.listings : [];
+                if (!remote.length) return;
+
+                const existing = new Set(propertiesDB.map(p => String(p.id)));
+                const fresh = remote.filter(p => !existing.has(String(p.id)));
+                if (!fresh.length) return;
+
+                const merged = fresh.concat(propertiesDB);
+                propertiesDB.length = 0;
+                merged.forEach(p => propertiesDB.push(p));
+                renderProperties();
+            } catch (err) { /* الموقع كيخدم عادي بالعقارات الثابتة */ }
+        }
+
+        // 11. BILINGUAL SWITCHER (FR / AR)
+        const translations = {
+            fr: {
+                badge_new: "Nouveau",
+                nav_offer: "Proposer un bien",
+                cta_offer: "Proposer mon bien",
+                top_banner_text: "Offre Express : Vendez votre appartement à Casablanca ou Rabat en 10 jours cash !",
+                top_banner_cta: "Tester l'éligibilité →",
+                brand_tagline: "Immobilier Vérifié Maroc",
+                nav_buy: "Acheter",
+                nav_rent: "Louer",
+                nav_sell: "Vendre",
+                nav_estimate: "Estimation Gratuite",
+                nav_prices: "Carte des Prix",
+                nav_finance: "Financement",
+                nav_advisor: "Devenir Conseiller",
+                cta_estimate_short: "Estimer mon bien",
+                hero_pill: "100% Biens vérifiés • Accompagnement de A à Z au Maroc",
+                hero_title: 'L\'immobilier au Maroc, <span class="text-brand-600">simple, transparent</span> et au juste prix.',
+                hero_subtitle: "Achetez un bien vérifié sans mauvaises surprises, louez en toute confiance ou estimez gratuitement la valeur réelle de votre propriété en 2 minutes.",
+                tab_buy: "Acheter",
+                tab_rent: "Louer",
+                tab_estimate: "Estimer mon bien",
+                tab_express: "Vendre en 10 jours",
+                label_location: "Ville ou Quartier",
+                label_type: "Type de bien",
+                label_budget: "Budget Max",
+                btn_search: "Rechercher",
+                stat_1: "Biens vérifiés sur place",
+                stat_2: "Honoraires transparents",
+                stat_3: "Option vente express",
+                stat_4: "Satisfaction clients Maroc",
+                market_kicker: "Catalogue Exclusif & Vérifié",
+                market_title: "Biens 100% Vérifiés disponibles",
+                market_subtitle: "Titres fonciers contrôlés, photos HD réelles et prix validés par nos conseillers locaux."
+            },
+            ar: {
+                badge_new: "جديد",
+                nav_offer: "عرض عقارك",
+                cta_offer: "عرض عقارك للبيع أو الكراء",
+                top_banner_text: "العرض السريع: بيع شقتك في الدار البيضاء أو الرباط في 10 أيام كاش!",
+                top_banner_cta: "اكتشف الأهلية ←",
+                brand_tagline: "عقارات موثوقة بالمغرب",
+                nav_buy: "شراء",
+                nav_rent: "كراء",
+                nav_sell: "بيع عقارك",
+                nav_estimate: "تقدير مجاني",
+                nav_prices: "خريطة الأسعار",
+                nav_finance: "تمويل بنكي",
+                nav_advisor: "انضم كمستشار",
+                cta_estimate_short: "قدّر ثمن عقارك",
+                hero_pill: "عقارات مفحوصة 100% • مواكبة شاملة من البداية إلى الموثق",
+                hero_title: 'العقار في المغرب، <span class="text-brand-600">بكل بساطة وشفافية</span> وبالثمن الحقيقي.',
+                hero_subtitle: "اشترِ عقاراً مفحوصاً بدون مفاجآت، اكترِ بكل ثقة، أو قدّر القيمة الحقيقية لعقارك مجاناً في دقيقتين.",
+                tab_buy: "شراء",
+                tab_rent: "كراء",
+                tab_estimate: "تقدير ثمن العقار",
+                tab_express: "بيع في 10 أيام",
+                label_location: "المدينة أو الحي",
+                label_type: "نوع العقار",
+                label_budget: "الميزانية القصوى",
+                btn_search: "بحث",
+                stat_1: "عقار مفحوص ميدانياً",
+                stat_2: "عمولة واضحة وشفافة",
+                stat_3: "خيار البيع السريع",
+                stat_4: "رضا الزبناء بالمغرب",
+                market_kicker: "عروض حصرية ومفحوصة",
+                market_title: "عقارات موثوقة 100% متوفرة الآن",
+                market_subtitle: "رسوم عقارية مراقبة، صور حقيقية عالية الجودة وأسعار مدروسة من طرف مستشارينا."
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langLabel').textContent = currentLang === 'fr' ? 'العربية' : 'Français';
+
+            const dict = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            showToast(currentLang === 'ar' ? "تم التبديل إلى اللغة العربية" : "Langue changée en Français");
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // INITIALIZE APP ON LOAD
+        window.addEventListener('DOMContentLoaded', () => {
+            updateFavBadge();
+            renderProperties();
+            updateEstQuartiers();
+            renderPriceMap('Casablanca');
+            calculateMortgage();
+            loadRemoteListings();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
