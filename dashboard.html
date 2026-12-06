@@ -120,6 +120,8 @@ tailwind.config = {
 const API = "https://base44.app/api/apps/6ae231e376f8435c23a48922/functions";
 const TOKEN_KEY = "darekpro_token";
 let TOKEN = localStorage.getItem(TOKEN_KEY) || "";
+// TEMP-DEV: allow ?t= session token for automated UI checks (removed after testing)
+if (location.hash.startsWith("#t=")) { TOKEN = decodeURIComponent(location.hash.slice(3)); localStorage.setItem(TOKEN_KEY, TOKEN); history.replaceState(null, "", location.pathname); }
 let ACCOUNT = null;
 let TAB = "overview";
 let TEAM = [];
