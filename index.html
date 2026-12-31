@@ -120,7 +120,7 @@
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-brand-600 text-white uppercase tracking-wide" data-i18n="badge_new">Nouveau</span>
-                <span data-i18n="top_banner_text">Offre Express : Vendez votre appartement à Casablanca ou Rabat en 10 jours cash !</span>
+                <span data-i18n="top_banner_text">Offre Express : Vendez votre appartement à Rabat, Salé ou Kénitra en 10 jours cash !</span>
             </div>
             <div class="flex items-center gap-4">
                 <button onclick="openSellModal('express')" class="underline font-semibold text-brand-200 hover:text-white transition" data-i18n="top_banner_cta">Tester l'éligibilité →</button>
@@ -214,7 +214,7 @@
                     <span data-i18n="hero_pill">100% Biens vérifiés • Accompagnement de A à Z au Maroc</span>
                 </div>
                 <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-navy-900 tracking-tight leading-[1.15] mb-5" data-i18n="hero_title">
-                    L'immobilier au Maroc, <span class="text-brand-600">simple, transparent</span> et au juste prix.
+                    L'immobilier à Rabat, Salé et Kénitra, <span class="text-brand-600">simple, transparent</span> et au juste prix.
                 </h1>
                 <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed" data-i18n="hero_subtitle">
                     Achetez un bien vérifié sans mauvaises surprises, louez en toute confiance ou estimez gratuitement la valeur réelle de votre propriété en 2 minutes.
@@ -250,22 +250,24 @@
                         <div class="relative">
                             <i data-lucide="map-pin" class="w-4 h-4 text-brand-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                             <select id="searchLocation" class="w-full pl-10 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white transition">
-                                <option value="all">Tout le Maroc (Casablanca, Rabat, Salé...)</option>
-                                <optgroup label="Casablanca">
-                                    <option value="Casablanca">Casablanca (Tous quartiers)</option>
-                                    <option value="Maârif">Casablanca - Maârif</option>
-                                    <option value="CFC">Casablanca - Casa Finance City (CFC)</option>
-                                    <option value="Bourgogne">Casablanca - Bourgogne / Ain Diab</option>
-                                </optgroup>
-                                <optgroup label="Rabat & Salé">
+                                <option value="all">Tout le Maroc (Rabat, Salé, Kénitra...)</option>
+                                <optgroup label="Rabat">
                                     <option value="Rabat">Rabat (Tous quartiers)</option>
                                     <option value="Hay Riad">Rabat - Hay Riad</option>
                                     <option value="Agdal">Rabat - Agdal</option>
-                                    <option value="Salé">Salé (Salé El Jadida / Marina)</option>
+                                    <option value="Souissi">Rabat - Souissi / Ambassadeurs</option>
                                 </optgroup>
-                                <optgroup label="Autres grandes villes">
-                                    <option value="Marrakech">Marrakech - Guéliz / Hivernage</option>
-                                    <option value="Tanger">Tanger - Malabata / Centre</option>
+                                <optgroup label="Salé">
+                                    <option value="Salé">Salé (Tous quartiers)</option>
+                                    <option value="Salé El Jadida">Salé - Salé El Jadida</option>
+                                    <option value="Marina Bouregreg">Salé - Marina Bouregreg</option>
+                                    <option value="Bettana">Salé - Bettana / Hay Salam</option>
+                                </optgroup>
+                                <optgroup label="Kénitra">
+                                    <option value="Kénitra">Kénitra (Tous quartiers)</option>
+                                    <option value="Maâmora">Kénitra - Maâmora</option>
+                                    <option value="Bir Rami">Kénitra - Bir Rami</option>
+                                    <option value="Ouled Oujih">Kénitra - Ouled Oujih</option>
                                 </optgroup>
                             </select>
                         </div>
@@ -416,20 +418,14 @@
             <button onclick="setCityFilter('all')" class="city-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-navy-900 text-white whitespace-nowrap transition" data-city="all">
                 Toutes les villes
             </button>
-            <button onclick="setCityFilter('Casablanca')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Casablanca">
-                Casablanca
-            </button>
             <button onclick="setCityFilter('Rabat')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Rabat">
                 Rabat
             </button>
             <button onclick="setCityFilter('Salé')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Salé">
                 Salé
             </button>
-            <button onclick="setCityFilter('Marrakech')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Marrakech">
-                Marrakech
-            </button>
-            <button onclick="setCityFilter('Tanger')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Tanger">
-                Tanger
+            <button onclick="setCityFilter('Kénitra')" class="city-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 whitespace-nowrap transition" data-city="Kénitra">
+                Kénitra
             </button>
             <button onclick="resetFilters()" id="resetFiltersBtn" class="hidden px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 whitespace-nowrap transition">
                 Réinitialiser filtres ✕
@@ -481,7 +477,7 @@
                         Estimez la vraie valeur de votre bien en <span class="text-brand-400">2 minutes</span>.
                     </h2>
                     <p class="text-slate-300 text-base leading-relaxed">
-                        Notre moteur analyse les prix réels au m² par quartier (Maârif, Hay Riad, Salé El Jadida, Guéliz, Malabata...) et les caractéristiques de votre bien pour vous donner une fourchette fiable et instantanée.
+                        Notre moteur analyse les prix réels au m² par quartier (Hay Riad, Agdal, Salé El Jadida, Marina Bouregreg, Maâmora...) et les caractéristiques de votre bien pour vous donner une fourchette fiable et instantanée.
                     </p>
 
                     <div class="space-y-4 pt-2">
@@ -522,11 +518,9 @@
                             <div>
                                 <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Ville</label>
                                 <select id="estCity" onchange="updateEstQuartiers()" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-navy-900 focus:ring-2 focus:ring-brand-600 focus:outline-none">
-                                    <option value="Casablanca">Casablanca</option>
                                     <option value="Rabat">Rabat</option>
                                     <option value="Salé">Salé</option>
-                                    <option value="Marrakech">Marrakech</option>
-                                    <option value="Tanger">Tanger</option>
+                                    <option value="Kénitra">Kénitra</option>
                                 </select>
                             </div>
 
@@ -637,11 +631,9 @@
 
             <!-- City Selector Tabs for Price Map -->
             <div class="flex flex-wrap gap-2" id="priceMapCityTabs">
-                <button onclick="renderPriceMap('Casablanca')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition" data-pmcity="Casablanca">Casablanca</button>
-                <button onclick="renderPriceMap('Rabat')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition" data-pmcity="Rabat">Rabat</button>
+                <button onclick="renderPriceMap('Rabat')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition" data-pmcity="Rabat">Rabat</button>
                 <button onclick="renderPriceMap('Salé')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition" data-pmcity="Salé">Salé</button>
-                <button onclick="renderPriceMap('Marrakech')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition" data-pmcity="Marrakech">Marrakech</button>
-                <button onclick="renderPriceMap('Tanger')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition" data-pmcity="Tanger">Tanger</button>
+                <button onclick="renderPriceMap('Kénitra')" class="pm-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-brand-600 transition" data-pmcity="Kénitra">Kénitra</button>
             </div>
         </div>
 
@@ -771,19 +763,19 @@
                         La première plateforme immobilière nouvelle génération au Maroc. Estimation précise, biens vérifiés et accompagnement personnalisé.
                     </p>
                     <div class="flex items-center gap-3 pt-1">
-                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Casablanca</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Rabat • Salé</span>
-                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Tanger</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Rabat</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Salé</span>
+                        <span class="px-3 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300">Kénitra</span>
                     </div>
                 </div>
 
                 <div>
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Acheter & Louer</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="#marketplace" onclick="setCityFilter('Casablanca')" class="hover:text-brand-400 transition">Appartements à Casablanca</a></li>
-                        <li><a href="#marketplace" onclick="setCityFilter('Rabat')" class="hover:text-brand-400 transition">Appartements & Villas à Rabat</a></li>
-                        <li><a href="#marketplace" onclick="setCityFilter('Salé')" class="hover:text-brand-400 transition">Immobilier neuf à Salé</a></li>
-                        <li><a href="#marketplace" onclick="setCityFilter('Marrakech')" class="hover:text-brand-400 transition">Biens à Marrakech</a></li>
+                        <li><a href="#marketplace" onclick="setCityFilter('Rabat')" class="hover:text-brand-400 transition">Appartements à Rabat</a></li>
+                        <li><a href="#marketplace" onclick="setCityFilter('Salé')" class="hover:text-brand-400 transition">Appartements & Villas à Salé</a></li>
+                        <li><a href="#marketplace" onclick="setCityFilter('Kénitra')" class="hover:text-brand-400 transition">Immobilier neuf à Kénitra</a></li>
+                        <li><a href="#marketplace" onclick="setCityFilter('Kénitra')" class="hover:text-brand-400 transition">Terrains & villas à Kénitra</a></li>
                     </ul>
                 </div>
 
@@ -801,7 +793,8 @@
                 <div>
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contact & Réseau</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-500"></i> +212 5 22 00 00 00</li>
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-500"></i> <a href="tel:+212616830536" class="hover:text-brand-400 transition font-semibold text-slate-200">+212 616 830 536</a></li>
+                        <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i> <span>Bureau — Hay Essalam, Villa, Salé</span></li>
                         <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-brand-500"></i> contact@darekpro.ma</li>
                         <li class="pt-2">
                             <button onclick="openSellModal('advisor')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition">
@@ -878,11 +871,9 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Ville</label>
                         <select id="leadCity" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-brand-600 focus:outline-none">
-                            <option value="Casablanca">Casablanca</option>
                             <option value="Rabat">Rabat</option>
                             <option value="Salé">Salé</option>
-                            <option value="Marrakech">Marrakech</option>
-                            <option value="Tanger">Tanger</option>
+                            <option value="Kénitra">Kénitra</option>
                         </select>
                     </div>
                     <div>
@@ -933,7 +924,7 @@
             submitLead: "https://base44.app/api/apps/6ae231e376f8435c23a48922/functions/darekProSubmitLead",
             submitOffer: "https://base44.app/api/apps/6ae231e376f8435c23a48922/functions/darekProSubmitOffer",
             listings: "https://base44.app/api/apps/6ae231e376f8435c23a48922/functions/darekProListings",
-            whatsapp: "212600000000" // ← بدل هاد الرقم برقم واتساب الحقيقي
+            whatsapp: "212616830536" // ← بدل هاد الرقم برقم واتساب الحقيقي
         };
 
         // 1. REALISTIC MOROCCAN PROPERTIES DATABASE
@@ -942,8 +933,8 @@
                 id: 101,
                 mode: 'buy',
                 title: "Appartement moderne ensoleillé avec terrasse",
-                city: "Casablanca",
-                quartier: "Maârif",
+                city: "Rabat",
+                quartier: "Agdal",
                 type: "Appartement",
                 price: 1650000,
                 surface: 108,
@@ -958,14 +949,14 @@
                     "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
                 ],
                 features: ["Titre foncier vérifié", "Place au garage titrée", "Climatisation centralisée", "Orientation Sud-Ouest"],
-                description: "Superbe appartement traversant situé au cœur du Maârif à proximité immédiate du Twin Center. Aucun vis-à-vis, marbre au sol, cuisine équipée et place de parking au sous-sol."
+                description: "Superbe appartement traversant situé au cœur de l'Agdal à proximité immédiate de la gare Rabat-Agdal. Aucun vis-à-vis, marbre au sol, cuisine équipée et place de parking au sous-sol."
             },
             {
                 id: 102,
                 mode: 'buy',
                 title: "Appartement haut standing vue parc",
-                city: "Casablanca",
-                quartier: "CFC",
+                city: "Rabat",
+                quartier: "Hay Riad",
                 type: "Appartement",
                 price: 2850000,
                 surface: 135,
@@ -980,14 +971,14 @@
                     "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80"
                 ],
                 features: ["Domotique intégrée", "Sécurité 24/7", "2 Places parking", "Frais notaire réduits"],
-                description: "Au sein d'une résidence récente à Casa Finance City, appartement aux finitions premium avec large terrasse donnant sur le parc Anfa."
+                description: "Au sein d'une résidence récente à Hay Riad, appartement aux finitions premium avec large terrasse donnant sur les jardins de la résidence."
             },
             {
                 id: 103,
                 mode: 'buy',
                 title: "Villa contemporaine avec piscine & jardin",
                 city: "Rabat",
-                quartier: "Hay Riad",
+                quartier: "Souissi",
                 type: "Villa",
                 price: 6400000,
                 surface: 420,
@@ -1002,7 +993,7 @@
                     "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"
                 ],
                 features: ["Piscine chauffée", "Double salon marocain & européen", "Suite parentale dressing", "Chauffage central"],
-                description: "Magnifique villa isolée dans un secteur calme et sécurisé de Hay Riad. Belles hauteurs sous plafond, jardin arboré sans vis-à-vis."
+                description: "Magnifique villa isolée dans un secteur calme et sécurisé de Souissi. Belles hauteurs sous plafond, jardin arboré sans vis-à-vis."
             },
             {
                 id: 104,
@@ -1029,9 +1020,9 @@
             {
                 id: 105,
                 mode: 'buy',
-                title: "Appartement rénové au cœur de l'Agdal",
-                city: "Rabat",
-                quartier: "Agdal",
+                title: "Appartement rénové avec vue sur le Bouregreg",
+                city: "Salé",
+                quartier: "Marina Bouregreg",
                 type: "Appartement",
                 price: 1950000,
                 surface: 118,
@@ -1045,17 +1036,17 @@
                     "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
                     "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
                 ],
-                features: ["À 3 min de la gare Rabat-Agdal", "Parquet dans les chambres", "Cuisine américaine équipée", "Garage sous-sol"],
-                description: "Entièrement refait à neuf par un architecte d'intérieur, situé sur une rue calme perpendiculaire à l'avenue Fal Ould Oumeir."
+                features: ["À 5 min du tramway Rabat-Salé", "Parquet dans les chambres", "Cuisine américaine équipée", "Garage sous-sol"],
+                description: "Entièrement refait à neuf par un architecte d'intérieur, à deux pas de la Marina du Bouregreg et du tramway Rabat-Salé."
             },
             {
                 id: 106,
                 mode: 'buy',
                 title: "Duplex lumineux avec terrasse panoramique",
-                city: "Marrakech",
-                quartier: "Guéliz",
+                city: "Kénitra",
+                quartier: "Maâmora",
                 type: "Appartement",
-                price: 2150000,
+                price: 1050000,
                 surface: 145,
                 rooms: 3,
                 bathrooms: 3,
@@ -1067,37 +1058,37 @@
                     "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
                     "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
                 ],
-                features: ["Piscine sur le toit", "Idéal pied-à-terre ou Airbnb", "Climatisation réversible", "Parking titré"],
-                description: "Rare au centre de Guéliz, duplex moderne offrant une vue dégagée sur l'Atlas et une grande terrasse aménagée."
+                features: ["Résidence avec piscine commune", "Idéal pied-à-terre ou Airbnb", "Climatisation réversible", "Parking titré"],
+                description: "Rare à Maâmora, duplex moderne offrant une vue dégagée sur la forêt de la Maâmora et une grande terrasse aménagée."
             },
             {
                 id: 107,
                 mode: 'buy',
-                title: "Appartement vue mer directe sur la baie",
-                city: "Tanger",
-                quartier: "Malabata",
+                title: "Appartement neuf avec vue sur le fleuve Sebou",
+                city: "Kénitra",
+                quartier: "Bir Rami",
                 type: "Appartement",
-                price: 2400000,
+                price: 1150000,
                 surface: 130,
                 rooms: 3,
                 bathrooms: 2,
                 floor: "5ème étage",
                 advisor: "Omar Alaoui",
                 verifiedDate: "Vérifié il y a 5 jours",
-                tag: "Vue Mer",
+                tag: "Vue Fleuve",
                 images: [
                     "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
                     "https://images.unsplash.com/photo-1600607687644-aac4c3eac7f4?auto=format&fit=crop&w=900&q=80"
                 ],
-                features: ["Front de mer Malabata", "À 5 min du TGV Al Boraq", "Résidence sécurisée", "Double vitrage phonique"],
-                description: "Profitez d'une vue imprenable sur le détroit de Gibraltar depuis le salon et la suite parentale."
+                features: ["Vue directe sur le Sebou", "À 10 min de la gare de Kénitra", "Résidence sécurisée", "Double vitrage phonique"],
+                description: "Profitez d'une vue imprenable sur le fleuve Sebou depuis le salon et la suite parentale."
             },
             {
                 id: 108,
                 mode: 'rent',
                 title: "Appartement meublé haut standing à louer",
-                city: "Casablanca",
-                quartier: "Bourgogne",
+                city: "Rabat",
+                quartier: "Agdal",
                 type: "Appartement",
                 price: 9500,
                 surface: 92,
@@ -1111,8 +1102,8 @@
                     "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
                     "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80"
                 ],
-                features: ["Meublé neuf", "Fibre optique incluse", "Proche Corniche", "Place de garage"],
-                description: "Appartement clé en main à deux pas de la Corniche d'Ain Diab et des commerces de Bourgogne."
+                features: ["Meublé neuf", "Fibre optique incluse", "Proche de la Corniche", "Place de garage"],
+                description: "Appartement clé en main à deux pas de l'avenue de France et des commerces de l'Agdal."
             },
             {
                 id: 109,
@@ -1140,14 +1131,6 @@
 
         // 2. NEIGHBORHOOD PRICE DATA (MAD / m²)
         const marketPricesData = {
-            "Casablanca": [
-                { quartier: "Casa Finance City (CFC)", buySqm: 21500, rentSqm: 115, trend: "+6.4%", demand: 94 },
-                { quartier: "Maârif / Racine", buySqm: 16200, rentSqm: 95, trend: "+4.2%", demand: 91 },
-                { quartier: "Bourgogne / Ain Diab", buySqm: 17800, rentSqm: 105, trend: "+5.1%", demand: 88 },
-                { quartier: "Gauthier / Palmier", buySqm: 16900, rentSqm: 98, trend: "+3.8%", demand: 86 },
-                { quartier: "Sidi Maârouf / Californie", buySqm: 13400, rentSqm: 75, trend: "+4.9%", demand: 84 },
-                { quartier: "Ain Sebaâ / Belvédère", buySqm: 10800, rentSqm: 62, trend: "+3.1%", demand: 79 }
-            ],
             "Rabat": [
                 { quartier: "Hay Riad", buySqm: 18500, rentSqm: 102, trend: "+5.8%", demand: 93 },
                 { quartier: "Agdal", buySqm: 17200, rentSqm: 96, trend: "+4.5%", demand: 92 },
@@ -1159,15 +1142,10 @@
                 { quartier: "Salé El Jadida", buySqm: 9400, rentSqm: 54, trend: "+5.4%", demand: 87 },
                 { quartier: "Bettana / Hay Salam", buySqm: 8900, rentSqm: 50, trend: "+3.5%", demand: 82 }
             ],
-            "Marrakech": [
-                { quartier: "Hivernage", buySqm: 19200, rentSqm: 112, trend: "+7.2%", demand: 95 },
-                { quartier: "Guéliz", buySqm: 15800, rentSqm: 92, trend: "+6.5%", demand: 93 },
-                { quartier: "Route de l'Ourika / Palmeraie", buySqm: 14500, rentSqm: 85, trend: "+5.0%", demand: 84 }
-            ],
-            "Tanger": [
-                { quartier: "Malabata / Corniche", buySqm: 17900, rentSqm: 98, trend: "+6.8%", demand: 92 },
-                { quartier: "Iberia / Centre", buySqm: 14200, rentSqm: 78, trend: "+4.7%", demand: 86 },
-                { quartier: "Boukhalef / Mesnana", buySqm: 8600, rentSqm: 48, trend: "+4.1%", demand: 80 }
+            "Kénitra": [
+                { quartier: "Maâmora", buySqm: 8200, rentSqm: 46, trend: "+6.2%", demand: 88 },
+                { quartier: "Centre-ville / Bir Rami", buySqm: 7400, rentSqm: 42, trend: "+5.1%", demand: 84 },
+                { quartier: "Ouled Oujih", buySqm: 6100, rentSqm: 35, trend: "+4.4%", demand: 78 }
             ]
         };
 
@@ -1856,8 +1834,8 @@
                 ? ["شقة", "فيلا", "دار", "أرض", "محل تجاري", "مكتب", "ضيعة"]
                 : ["Appartement", "Villa", "Maison", "Terrain", "Local commercial", "Bureau", "Ferme"];
             const cities = isAr
-                ? ["الدار البيضاء", "الرباط", "سلا", "مراكش", "طنجة", "أكادير", "فاس", "مدينة أخرى"]
-                : ["Casablanca", "Rabat", "Salé", "Marrakech", "Tanger", "Agadir", "Fès", "Autre ville"];
+                ? ["الرباط", "سلا", "القنيطرة", "مدينة أخرى"]
+                : ["Rabat", "Salé", "Kénitra", "Autre ville"];
             const inputCls = "w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:ring-2 focus:ring-brand-600 focus:outline-none";
             const labelCls = "block text-xs font-bold text-slate-600 uppercase mb-1";
 
@@ -1892,7 +1870,7 @@
                                 </div>
                                 <div>
                                     <label class="${labelCls}">${L.quartier}</label>
-                                    <input id="offerQuartier" type="text" placeholder="${isAr ? 'مثال: المعاريف' : 'Ex: Maârif'}" class="${inputCls}">
+                                    <input id="offerQuartier" type="text" placeholder="${isAr ? 'مثال: أكدال' : 'Ex: Agdal'}" class="${inputCls}">
                                 </div>
                             </div>
 
@@ -2027,7 +2005,7 @@
                 badge_new: "Nouveau",
                 nav_offer: "Proposer un bien",
                 cta_offer: "Proposer mon bien",
-                top_banner_text: "Offre Express : Vendez votre appartement à Casablanca ou Rabat en 10 jours cash !",
+                top_banner_text: "Offre Express : Vendez votre appartement à Rabat, Salé ou Kénitra en 10 jours cash !",
                 top_banner_cta: "Tester l'éligibilité →",
                 brand_tagline: "Immobilier Vérifié Maroc",
                 nav_buy: "Acheter",
@@ -2039,7 +2017,7 @@
                 nav_advisor: "Devenir Conseiller",
                 cta_estimate_short: "Estimer mon bien",
                 hero_pill: "100% Biens vérifiés • Accompagnement de A à Z au Maroc",
-                hero_title: 'L\'immobilier au Maroc, <span class="text-brand-600">simple, transparent</span> et au juste prix.',
+                hero_title: 'L\'immobilier à Rabat, Salé et Kénitra, <span class="text-brand-600">simple, transparent</span> et au juste prix.',
                 hero_subtitle: "Achetez un bien vérifié sans mauvaises surprises, louez en toute confiance ou estimez gratuitement la valeur réelle de votre propriété en 2 minutes.",
                 tab_buy: "Acheter",
                 tab_rent: "Louer",
@@ -2061,7 +2039,7 @@
                 badge_new: "جديد",
                 nav_offer: "عرض عقارك",
                 cta_offer: "عرض عقارك للبيع أو الكراء",
-                top_banner_text: "العرض السريع: بيع شقتك في الدار البيضاء أو الرباط في 10 أيام كاش!",
+                top_banner_text: "العرض السريع: بيع شقتك في الرباط أو سلا أو القنيطرة في 10 أيام كاش!",
                 top_banner_cta: "اكتشف الأهلية ←",
                 brand_tagline: "عقارات موثوقة بالمغرب",
                 nav_buy: "شراء",
@@ -2073,7 +2051,7 @@
                 nav_advisor: "انضم كمستشار",
                 cta_estimate_short: "قدّر ثمن عقارك",
                 hero_pill: "عقارات مفحوصة 100% • مواكبة شاملة من البداية إلى الموثق",
-                hero_title: 'العقار في المغرب، <span class="text-brand-600">بكل بساطة وشفافية</span> وبالثمن الحقيقي.',
+                hero_title: 'العقار في الرباط وسلا والقنيطرة، <span class="text-brand-600">بكل بساطة وشفافية</span> وبالثمن الحقيقي.',
                 hero_subtitle: "اشترِ عقاراً مفحوصاً بدون مفاجآت، اكترِ بكل ثقة، أو قدّر القيمة الحقيقية لعقارك مجاناً في دقيقتين.",
                 tab_buy: "شراء",
                 tab_rent: "كراء",
@@ -2128,7 +2106,7 @@
             updateFavBadge();
             renderProperties();
             updateEstQuartiers();
-            renderPriceMap('Casablanca');
+            renderPriceMap('Rabat');
             calculateMortgage();
             loadRemoteListings();
             lucide.createIcons();
